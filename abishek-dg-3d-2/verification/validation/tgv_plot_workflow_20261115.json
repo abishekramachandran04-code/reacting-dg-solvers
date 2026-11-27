@@ -1,0 +1,62 @@
+{
+  "completed_utc": "2026-11-14T19:15:36.593993+00:00",
+  "scope": "Generate existing TGV plots; automate launcher postprocessing",
+  "solver_binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+  "solver_steps_executed": 0,
+  "solver_sources_changed": [],
+  "checks": [
+    {
+      "check": "automatic_plotting_after_completed_run",
+      "passed": true,
+      "solver_launch": "mocked; zero solver steps"
+    },
+    {
+      "check": "explicit_no_plots",
+      "passed": true,
+      "solver_launch": "mocked; zero solver steps"
+    }
+  ],
+  "raw_histories_unchanged": {
+    "history.csv": "045657a16be71c50715fc6ebfcf9e92596f02a0863e9c4384464158b767a4402",
+    "tgv_history.csv": "47cc44667af235cdb4942404e830376a366549ff1113a91643c42f0302d1d321",
+    "configuration.json": "bde406aa16725c4d0576c8734bc6dcdcb4fc48744bdff51b356867df2ed4ecae",
+    "status.json": "7473545f686320ce422269859b4fa4058573f71686e1841d178cf3e333c4e6a2",
+    "input.prm": "cedd03cf9e610f4fc4db7b3081544544e30de1254bd4ceae2bcb726b96988a47",
+    "launch.json": "99ec52df2a95e8d7e21d3ed31078432433a1f6021072cd7046203b1fc89959b6"
+  },
+  "plot_files": [
+    "conservation.png",
+    "dissipation.png",
+    "enstrophy.png",
+    "kinetic_energy.png",
+    "overview.png",
+    "thermodynamics.png",
+    "timestepping.png"
+  ],
+  "completed_run": {
+    "completed": true,
+    "integrator": "ssprk3",
+    "flux": "lf",
+    "steps": 15694,
+    "end_time_star": 20.0,
+    "kinetic_energy_star_initial": 0.12499998189265567,
+    "kinetic_energy_star_final": 0.021981146942337996,
+    "max_mach": 0.14000340268782516,
+    "maximum_temperature_K": 351.18102439915697,
+    "minimum_temperature_K": 348.0493951558969,
+    "maximum_mean_heat_release_W_m3": 0.0,
+    "relative_mass_change": -1.0261725261605125e-12,
+    "relative_total_energy_change": 6.974797620187056e-13,
+    "implicit_iterations": 0,
+    "diagnostic_records": 786,
+    "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+    "cells_per_axis": 16,
+    "degree": 3,
+    "rejected_steps": 0,
+    "wall_seconds": 16452.627997413,
+    "enstrophy_star_peak": 6.7201827956932565,
+    "enstrophy_peak_time_star": 8.36859742210544
+  },
+  "run_folder": "results/tgv16_p3_constant_g6_r6/low_mach_lf_16_p3",
+  "note": "Volume budget remainder excludes interface/BR2 lifting contributions."
+}

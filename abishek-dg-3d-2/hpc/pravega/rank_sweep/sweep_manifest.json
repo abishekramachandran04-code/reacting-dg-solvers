@@ -1,0 +1,100 @@
+{
+  "purpose": "Ten-step active-rank comparison, one 96-core allocation",
+  "allocated_nodes": 2,
+  "allocated_cores": 96,
+  "ranks_per_allocated_node": 48,
+  "partition": "debug",
+  "requested_walltime": "00:30:00",
+  "active_ranks": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "placement": {
+    "12": "node A, 12 ranks",
+    "24": "node A, 24 ranks",
+    "48": "node A, 48 ranks",
+    "96": "nodes A and B, 48 ranks each"
+  },
+  "pinning": {
+    "domain": "core",
+    "order": "scatter",
+    "respect_cpuset": true,
+    "respect_scheduler_process_placement": false
+  },
+  "trajectories": 20,
+  "max_steps_per_trajectory": 10,
+  "max_retries": 0,
+  "source_calibration_job": 449931,
+  "cases": [
+    {
+      "name": "low_mach_lf",
+      "family": "low_mach",
+      "flux": "lf",
+      "correction": "aswin",
+      "flow_time_s": 2.3649736427217015e-05,
+      "cfl": 0.8,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/low_mach_lf_32.prm",
+      "parameter_sha256": "ff7d6b7727f14328fe54f250e623d8c63c2816c157dd3d3f5de45567433dc191"
+    },
+    {
+      "name": "low_mach_hllc",
+      "family": "low_mach",
+      "flux": "hllc",
+      "correction": "aswin",
+      "flow_time_s": 2.3649736427217015e-05,
+      "cfl": 0.8,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/low_mach_hllc_32.prm",
+      "parameter_sha256": "55ed5d5e906e0cc818fe27377f1b79f416425199a249ba0718f251f7984839d1"
+    },
+    {
+      "name": "compressible_hllc",
+      "family": "compressible",
+      "flux": "hllc",
+      "correction": "aswin",
+      "flow_time_s": 9.459894570886809e-07,
+      "cfl": 0.15,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/compressible_hllc_32.prm",
+      "parameter_sha256": "fcf952b0898fe766c8bb41b2eff1e134f8e5b6faab48123bd8731c5b6b5b0612"
+    },
+    {
+      "name": "reacting_aswin",
+      "family": "reacting",
+      "flux": "hllc",
+      "correction": "aswin",
+      "flow_time_s": 9.46039036531327e-07,
+      "cfl": 0.15,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/reacting_hllc_32.prm",
+      "parameter_sha256": "e51f1d33e4016f375cfe619f9ede2e838d67a627c0a428a5c0eadcdb18b9852c"
+    },
+    {
+      "name": "reacting_ching",
+      "family": "reacting",
+      "flux": "hllc",
+      "correction": "ching",
+      "flow_time_s": 9.46039036531327e-07,
+      "cfl": 0.15,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/reacting_hllc_32.prm",
+      "parameter_sha256": "92989098d57eea6e8f859819e6ba586bccba25115773ef42f1e8c1dc64e52ca9"
+    }
+  ],
+  "preparation_checks": {
+    "parameter_files_byte_identical_to_calibration": true,
+    "python_analysis_tests": 7,
+    "shell_syntax_checks": "passed using local Bash -n",
+    "python_minimum_syntax": "3.6",
+    "solver_sources_changed": false,
+    "remote_commands_executed_by_assistant": false
+  }
+}

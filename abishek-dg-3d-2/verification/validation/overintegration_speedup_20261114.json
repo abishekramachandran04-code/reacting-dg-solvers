@@ -1,0 +1,409 @@
+{
+  "completed_utc": "2026-11-14T13:55:37.529519+00:00",
+  "scope": "Batched stored-matrix overintegration and validation; <=15-step authorization",
+  "build": {
+    "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+    "configuration": "Release",
+    "native_optimization": false,
+    "ipo": false,
+    "log": "build/speedup_build_fix.log",
+    "baseline_snapshot": "build/pre_speedup_20261114"
+  },
+  "numerical_policy": {
+    "support": "GLL, conservative nodal interpolation",
+    "mass": "exact full",
+    "fluid": "Gauss volume and face weak/BR2 matrices; original GLL path retained",
+    "chemistry": "Local conservative-state EOS/rates, full-mass projection; selected rule shared by source, estimator and implicit stages",
+    "correction": "Latest species-only quadrature-aware Aswin; no fluid contraction/temperature averaging",
+    "implicit": "Assembled block preconditioning and Newton-GMRES/Jv retained; higher chemistry counts use projected cell solves",
+    "matrix_free_framework": false
+  },
+  "core_tests": {
+    "1": {
+      "categories": [
+        "physics",
+        "cantera",
+        "transport",
+        "mass",
+        "positivity",
+        "dg_transport",
+        "chemistry",
+        "implicit",
+        "integrators",
+        "mpi",
+        "dimensional_reduction",
+        "taylor_green",
+        "gradient_options",
+        "overintegration"
+      ],
+      "log": "build/speedup_tests_1.log"
+    },
+    "4": {
+      "categories": [
+        "overintegration"
+      ],
+      "log": "build/speedup_tests_4.log"
+    },
+    "8": {
+      "categories": [
+        "overintegration"
+      ],
+      "log": "build/speedup_tests_8.log"
+    }
+  },
+  "tests_note": "DG unit-test trajectories use at most four steps; all executable timing/correctness smokes use ten.",
+  "cli_checks": [
+    {
+      "check": "target_dry_run",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "smoke_rejects_16_steps",
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "check": "constant_reacting_rejected",
+      "exit_code": 2,
+      "passed": true
+    }
+  ],
+  "smokes": [
+    {
+      "folder": "build/speedup_smokes/after_n16_cantera_r8_adaptive",
+      "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+      "cells": 16,
+      "degree": 3,
+      "properties": "cantera",
+      "gradients": "conservative_chain_rule",
+      "ranks": 8,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "auto",
+      "adaptive": true,
+      "median_step_seconds": 1.563294417,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 19.29879693,
+        "mpi_ranks": 8,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    {
+      "folder": "build/speedup_smokes/after_n16_constant_r4_auto",
+      "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 4,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "auto",
+      "adaptive": false,
+      "median_step_seconds": 1.3601185715000002,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 15.037400046,
+        "mpi_ranks": 4,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    {
+      "folder": "build/speedup_smokes/after_n16_constant_r8",
+      "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 8,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "none",
+      "adaptive": false,
+      "median_step_seconds": 1.1678971589999998,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 12.318473107,
+        "mpi_ranks": 8,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    {
+      "folder": "build/speedup_smokes/after_n16_constant_r8_adaptive",
+      "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 8,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "auto",
+      "adaptive": true,
+      "median_step_seconds": 1.1890988245,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 12.82586762,
+        "mpi_ranks": 8,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    {
+      "folder": "build/speedup_smokes/after_n16_constant_r8_auto",
+      "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 8,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "auto",
+      "adaptive": false,
+      "median_step_seconds": 1.140704626,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 12.168746956,
+        "mpi_ranks": 8,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    {
+      "folder": "build/speedup_smokes/after_n4_cantera_r4",
+      "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49",
+      "cells": 4,
+      "degree": 3,
+      "properties": "cantera",
+      "gradients": "conservative_chain_rule",
+      "ranks": 4,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "none",
+      "adaptive": false,
+      "median_step_seconds": 0.0319655795,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 1.197726804,
+        "mpi_ranks": 4,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    {
+      "folder": "build/speedup_smokes/before_n16_constant_r8",
+      "binary_sha256": "c0874c5571533b1e7f01197b6b4ee00a1bf76307e095e2dd7b7a23de40082254",
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 8,
+      "steps": 10,
+      "dt_star": 0.001,
+      "median_step_seconds": 4.4657353705,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 46.65386813,
+        "mpi_ranks": 8,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    {
+      "folder": "build/speedup_smokes/before_n4_cantera_r4",
+      "binary_sha256": "c0874c5571533b1e7f01197b6b4ee00a1bf76307e095e2dd7b7a23de40082254",
+      "cells": 4,
+      "degree": 3,
+      "properties": "cantera",
+      "gradients": "conservative_chain_rule",
+      "ranks": 4,
+      "steps": 10,
+      "dt_star": 0.001,
+      "median_step_seconds": 0.120386356,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 2.2224201,
+        "mpi_ranks": 4,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    }
+  ],
+  "failed_preflight_launches": [
+    {
+      "folder": "build/speedup_smokes/after_n16_constant_r8_core",
+      "reason": "Eight core-bound ranks exceed the six physical cores exposed by WSL; no solver steps started. Fixed with automatic topology-aware placement."
+    }
+  ],
+  "target_comparison": {
+    "before": {
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 8,
+      "steps": 10,
+      "dt_star": 0.001,
+      "median_step_seconds": 4.4657353705,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 46.65386813,
+        "mpi_ranks": 8,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    "after": {
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 8,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "none",
+      "adaptive": false,
+      "median_step_seconds": 1.1678971589999998,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 12.318473107,
+        "mpi_ranks": 8,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    "warm_step_speedup": 3.8237402463790056,
+    "limitation": "Initial smooth state, <=15 steps; not a long-run speed or DNS-accuracy guarantee."
+  },
+  "field_comparison": {
+    "before": {
+      "cells": 4,
+      "degree": 3,
+      "properties": "cantera",
+      "gradients": "conservative_chain_rule",
+      "ranks": 4,
+      "steps": 10,
+      "dt_star": 0.001,
+      "median_step_seconds": 0.120386356,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 2.2224201,
+        "mpi_ranks": 4,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    "after": {
+      "cells": 4,
+      "degree": 3,
+      "properties": "cantera",
+      "gradients": "conservative_chain_rule",
+      "ranks": 4,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "none",
+      "adaptive": false,
+      "median_step_seconds": 0.0319655795,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 1.197726804,
+        "mpi_ranks": 4,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation."
+    },
+    "warm_step_speedup": 3.7661246216418505,
+    "limitation": "Initial smooth state, <=15 steps; not a long-run speed or DNS-accuracy guarantee.",
+    "field_comparison": {
+      "nodes": 4096,
+      "max_scaled_difference": 1.0663180408099215e-12,
+      "per_column_scaled_difference": {
+        "cell": 0.0,
+        "node": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "rho": 1.1050146887107764e-15,
+        "rhou": 1.0663180408099215e-12,
+        "rhov": 3.0520030946945553e-13,
+        "rhow": 1.1223496903991353e-13,
+        "rhoE": 8.99337109718969e-16,
+        "rhoY_O2": 1.942890293094024e-16,
+        "u": 1.0614811980780292e-12,
+        "v": 3.022408712194391e-13,
+        "w": 1.1156556906609383e-13,
+        "T": 4.872239304431811e-16,
+        "p": 1.5794343931364223e-15,
+        "Y_O2": 2.498001805406602e-16,
+        "Y_N2": 2.220446049250313e-16
+      },
+      "definition": "max |a-b| / max(1,|a|,|b|), all final nodal conservative and derived fields"
+    }
+  },
+  "runtime_options": {
+    "mpi_binding": [
+      "auto",
+      "none",
+      "core",
+      "hwthread"
+    ],
+    "history_every": "positive integer",
+    "material_models": [
+      "cantera",
+      "constant (nonreacting only)"
+    ]
+  },
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  },
+  "previous_validation": "verification/validation/overintegration_20261114.json",
+  "limitations": [
+    "Only smooth initial-state ten-step performance measurements; no turbulent-phase timing or long-run stability claim.",
+    "Eight MPI ranks share six physical cores exposed by WSL; short scaling measurements are not statistical estimates.",
+    "Host-native and IPO build options are available but were not enabled in this validated portable Release build.",
+    "Full nodal pre/post comparison uses 4-cubed p3 Cantera; target timing uses 16-cubed p3 constant properties."
+  ]
+}

@@ -1,0 +1,54 @@
+subsection Mesh
+  set cells = 32,32,32
+  set lower = 0,0,0
+  set upper = 0.0011152198130014172,0.0011152198130014172,0.0011152198130014172
+  set periodic = true,true,true
+  set degree = 1
+end
+subsection Physics
+  set mechanism = cases/LiDryer.yaml
+  set reacting = true
+  set diffusion = true
+  set br2 eta = 4
+end
+subsection Numerics
+  set initial projection = nodal
+  set mass = exact
+  set fluid quadrature = gll
+  set chemistry quadrature = gauss_p_plus_1
+  set correction = aswin
+  set flux = hllc
+  set viscous method = br2
+  set chemistry estimator = cantera_bound
+end
+subsection Initial
+  set type = taylor_green
+  set temperature = 350
+  set pressure = 101325
+  set composition = O2:0.233,N2:0.767
+  set composition basis = mass
+  set profile = verification/tgv/data/reacting_profile.csv
+end
+subsection Taylor Green
+  set length scale = 0.00017749274587319474
+  set velocity scale = 187.61672512370717
+  set reference density = 1.0045577074976244
+  set thermodynamics = profile
+end
+subsection Time
+  set integrator = ssprk3
+  set final time = 9.4603903653132703e-08
+  set dt = 0
+  set dt max = 9.4603903653132712e-10
+  set cfl = 0.15
+  set diffusion cfl = 0.5
+  set chemistry cfl = 0.5
+  set max steps = 1000000
+end
+subsection Output
+  set directory = results/tgv/reacting_hllc_32
+  set every steps = 100
+  set history every steps = 10
+  set snapshots = false
+  set csv snapshots = false
+end

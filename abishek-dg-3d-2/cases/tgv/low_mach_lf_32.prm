@@ -1,0 +1,53 @@
+subsection Mesh
+  set cells = 32,32,32
+  set lower = 0,0,0
+  set upper = 0.0055758068361739122,0.0055758068361739122,0.0055758068361739122
+  set periodic = true,true,true
+  set degree = 1
+end
+subsection Physics
+  set mechanism = cases/tgv/air.yaml
+  set reacting = false
+  set diffusion = true
+  set br2 eta = 4
+end
+subsection Numerics
+  set initial projection = nodal
+  set mass = exact
+  set fluid quadrature = gll
+  set chemistry quadrature = gauss_p_plus_1
+  set correction = aswin
+  set flux = lf
+  set viscous method = br2
+  set chemistry estimator = cantera_bound
+end
+subsection Initial
+  set type = taylor_green
+  set temperature = 350
+  set pressure = 101325
+  set composition = O2:0.233,N2:0.767
+  set composition basis = mass
+end
+subsection Taylor Green
+  set length scale = 0.00088741721970265997
+  set velocity scale = 37.523345024741438
+  set reference density = 1.0045577074976244
+  set thermodynamics = uniform_temperature
+end
+subsection Time
+  set integrator = ssprk3
+  set final time = 2.3649736427217018e-06
+  set dt = 0
+  set dt max = 2.3649736427217017e-08
+  set cfl = 0.15
+  set diffusion cfl = 0.5
+  set chemistry cfl = 0.5
+  set max steps = 1000000
+end
+subsection Output
+  set directory = results/tgv/low_mach_lf_32
+  set every steps = 100
+  set history every steps = 10
+  set snapshots = false
+  set csv snapshots = false
+end

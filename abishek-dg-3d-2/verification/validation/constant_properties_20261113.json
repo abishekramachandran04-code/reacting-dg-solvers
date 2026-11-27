@@ -1,0 +1,597 @@
+{
+  "completed_utc": "2026-11-13T14:13:14.330397+00:00",
+  "scope": "Optional constant-property nonreacting model and 8^3 TGV performance comparison",
+  "build": {
+    "binary_sha256": "ce069b452991b96b2a8be286e2528cdc600c0f6d762b782b3f072c6cb228286f",
+    "log": "build/constant_build.log",
+    "configuration": "Release",
+    "compiler": "GNU C++ 15.2.0",
+    "deal_ii": "9.7.1",
+    "cantera": "3.2.0"
+  },
+  "core_tests": {
+    "passed": true,
+    "mpi_ranks": [
+      1,
+      2,
+      4
+    ],
+    "log": "build/constant_ctest.log"
+  },
+  "cli_checks": [
+    {
+      "check": "fixed_dt_bypasses_adaptive_cap",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "lf_history_only",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "constant_properties_nonreacting",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "reject_reacting_constant_properties",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "max_steps_is_incomplete",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_initial_projection_l2",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_mass_lobatto",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_correction_aswin_nodal",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_chemistry_quadrature_gll",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_integrator_lserk4",
+      "exit_code": 1,
+      "passed": true
+    }
+  ],
+  "benchmark_path": "results/tgv_properties8/summary.json",
+  "benchmark": {
+    "cells_per_axis": 8,
+    "degree": 1,
+    "flux": "lf",
+    "ranks": 4,
+    "end_star": 20.0,
+    "repeats": 2,
+    "binary_sha256": "ce069b452991b96b2a8be286e2528cdc600c0f6d762b782b3f072c6cb228286f",
+    "medians": {
+      "cantera": {
+        "wall_seconds": 117.25504495300083,
+        "sampled_step_seconds": 0.036608289,
+        "steps": [
+          2938,
+          2938
+        ],
+        "max_K_difference_from_flexi": 3.4167798809089933e-06
+      },
+      "constant": {
+        "wall_seconds": 75.22241542700067,
+        "sampled_step_seconds": 0.023183224750000002,
+        "steps": [
+          2938,
+          2938
+        ],
+        "max_K_difference_from_flexi": 3.126040533242558e-06
+      }
+    },
+    "wall_speedup": 1.558777982432518,
+    "sampled_step_speedup": 1.5790852823440793,
+    "flexi_median_wall_seconds": 9.72003551799935,
+    "constant_vs_cantera_max_K_difference": 4.552901008043897e-07,
+    "constant_vs_cantera_max_K_difference_relative_initial": 4.957077969971594e-06,
+    "constant_coefficients": {
+      "R": 288.18653009108954,
+      "cv": 727.8858391023276,
+      "cp": 1016.0723691934172,
+      "gamma": 1.3959227046462375,
+      "energy_offset": -303081.94808213727,
+      "viscosity": 2.0906643119468944e-05,
+      "conductivity": 0.029665380472581056,
+      "Pr": 0.7160758455774436,
+      "reference_temperature": 350,
+      "reference_density": 1.0045577074976244,
+      "species_diffusion": false
+    },
+    "timing_note": "Sequential runs; process wall times include MPI launch, startup and output. SSPRK3 and output cadence identical in our two models; FLEXI uses RK3-3 and five fields versus our six.",
+    "results": [
+      {
+        "cells_per_axis": 8,
+        "degree": 1,
+        "flux": "lf",
+        "end_star": 20.0,
+        "property_model": "constant",
+        "ranks": 4,
+        "reference": {
+          "name": "low_mach_lf_32",
+          "family": "low_mach",
+          "flux": "lf",
+          "cells_per_axis": 32,
+          "degree": 1,
+          "components": 6,
+          "scalar_dofs": 262144,
+          "conservative_dofs": 1572864,
+          "scalar_storage_lower_bound_bytes": 100663296,
+          "parameter_file": "cases/tgv/low_mach_lf_32.prm",
+          "parameter_sha256": "d96510db9d8f729ec0f537687efcbdf7d345c98803f27e065ab81d6cd43e936a",
+          "end_time_star": 0.1,
+          "reference_temperature_K": 350.0,
+          "reference_pressure_Pa": 101325.0,
+          "reference_density_kg_m3": 1.0045577074976244,
+          "reference_sound_speed_m_s": 375.23345024741434,
+          "velocity_scale_m_s": 37.52334502474144,
+          "length_scale_m": 0.00088741721970266,
+          "box_side_m": 0.005575806836173912,
+          "flow_time_s": 2.3649736427217015e-05,
+          "mach_reference": 0.1,
+          "reynolds_reference": 1600.0,
+          "gamma_reference": 1.3959227046462372,
+          "viscosity_reference_Pa_s": 2.0906643119468944e-05,
+          "prandtl_reference": 0.7160758455774435
+        },
+        "flexi_input": "/mnt/e/DGFEM Combustion/abishek-dg-3d-2/results/tgv_properties8/constant_1/flexi/parameter.ini",
+        "model_differences": [
+          "FLEXI: constant gamma, constant viscosity, fixed Prandtl",
+          "Our solver: constant gamma/viscosity/Pr, passive species without molecular diffusion; reference energy offset retained",
+          "FLEXI: low-storage RK3-3; our solver: SSPRK3",
+          "Different DG viscous formulations/aliasing can produce resolution-dependent differences"
+        ],
+        "purpose": "Nonreacting cross-code comparison; not an identical-model regression",
+        "flexi_commit": "8983bcb13f3fe8337bbef1cde672bc18221f0a1b",
+        "flexi_dirty": "",
+        "binary_sha256": "ce069b452991b96b2a8be286e2528cdc600c0f6d762b782b3f072c6cb228286f",
+        "flexi_binary_sha256": "7355ac15f43293158bd0a6e326547a753f456648231183f6b14f72b92a813cd9",
+        "flexi_wall_seconds": 9.440709346999938,
+        "our_status": {
+          "completed": true,
+          "time": 0.0004729947285443403,
+          "steps": 2938,
+          "rejected_steps": 0,
+          "wall_seconds": 72.854628196,
+          "mpi_ranks": 4,
+          "error": ""
+        },
+        "our_wall_seconds": 73.86169873200197,
+        "our_configuration": {
+          "dimension": 3,
+          "degree": 1,
+          "components": 6,
+          "cells": 512,
+          "integrator": "ssprk3",
+          "flux": "lf",
+          "mass": "exact",
+          "initial_projection": "nodal",
+          "correction": "aswin",
+          "fluid_quadrature": "gll",
+          "fluid_operator": "matched_full_mass_nodal",
+          "chemistry_quadrature": "gauss_p_plus_1",
+          "chemistry_point_coordinates": true,
+          "br2_eta": 2,
+          "snapshots": false,
+          "csv_snapshots": false,
+          "history_every_steps": 10,
+          "property_model": "constant",
+          "constant_properties": {
+            "R": 288.18653009108954,
+            "cv": 727.8858391023276,
+            "cp": 1016.0723691934172,
+            "gamma": 1.3959227046462375,
+            "energy_offset": -303081.94808213727,
+            "viscosity": 2.0906643119468944e-05,
+            "conductivity": 0.029665380472581056,
+            "Pr": 0.7160758455774436,
+            "reference_temperature": 350,
+            "reference_density": 1.0045577074976244,
+            "species_diffusion": false
+          }
+        },
+        "kinetic_energy": {
+          "our_initial": 0.09184646752832873,
+          "flexi_initial": 0.091846467528328,
+          "our_final": 0.00391053938410139,
+          "flexi_final": 0.0039111701216465,
+          "max_abs_difference": 3.126040533242558e-06,
+          "final_relative_to_initial_difference": -6.8673032516491825e-06
+        },
+        "sampled_median_step_seconds": 0.0229627295,
+        "mean_dt_star": 0.0068073519400953025,
+        "folder": "constant_1"
+      },
+      {
+        "cells_per_axis": 8,
+        "degree": 1,
+        "flux": "lf",
+        "end_star": 20.0,
+        "property_model": "cantera",
+        "ranks": 4,
+        "reference": {
+          "name": "low_mach_lf_32",
+          "family": "low_mach",
+          "flux": "lf",
+          "cells_per_axis": 32,
+          "degree": 1,
+          "components": 6,
+          "scalar_dofs": 262144,
+          "conservative_dofs": 1572864,
+          "scalar_storage_lower_bound_bytes": 100663296,
+          "parameter_file": "cases/tgv/low_mach_lf_32.prm",
+          "parameter_sha256": "d96510db9d8f729ec0f537687efcbdf7d345c98803f27e065ab81d6cd43e936a",
+          "end_time_star": 0.1,
+          "reference_temperature_K": 350.0,
+          "reference_pressure_Pa": 101325.0,
+          "reference_density_kg_m3": 1.0045577074976244,
+          "reference_sound_speed_m_s": 375.23345024741434,
+          "velocity_scale_m_s": 37.52334502474144,
+          "length_scale_m": 0.00088741721970266,
+          "box_side_m": 0.005575806836173912,
+          "flow_time_s": 2.3649736427217015e-05,
+          "mach_reference": 0.1,
+          "reynolds_reference": 1600.0,
+          "gamma_reference": 1.3959227046462372,
+          "viscosity_reference_Pa_s": 2.0906643119468944e-05,
+          "prandtl_reference": 0.7160758455774435
+        },
+        "flexi_input": "/mnt/e/DGFEM Combustion/abishek-dg-3d-2/results/tgv_properties8/cantera_1/flexi/parameter.ini",
+        "model_differences": [
+          "FLEXI: constant gamma, constant viscosity, fixed Prandtl",
+          "Our solver: Cantera temperature-dependent thermodynamics and transport",
+          "FLEXI: low-storage RK3-3; our solver: SSPRK3",
+          "Different DG viscous formulations/aliasing can produce resolution-dependent differences"
+        ],
+        "purpose": "Nonreacting cross-code comparison; not an identical-model regression",
+        "flexi_commit": "8983bcb13f3fe8337bbef1cde672bc18221f0a1b",
+        "flexi_dirty": "",
+        "binary_sha256": "ce069b452991b96b2a8be286e2528cdc600c0f6d762b782b3f072c6cb228286f",
+        "flexi_binary_sha256": "7355ac15f43293158bd0a6e326547a753f456648231183f6b14f72b92a813cd9",
+        "flexi_wall_seconds": 9.975774089001789,
+        "our_status": {
+          "completed": true,
+          "time": 0.0004729947285443403,
+          "steps": 2938,
+          "rejected_steps": 0,
+          "wall_seconds": 115.350419893,
+          "mpi_ranks": 4,
+          "error": ""
+        },
+        "our_wall_seconds": 116.34398638600032,
+        "our_configuration": {
+          "dimension": 3,
+          "degree": 1,
+          "components": 6,
+          "cells": 512,
+          "integrator": "ssprk3",
+          "flux": "lf",
+          "mass": "exact",
+          "initial_projection": "nodal",
+          "correction": "aswin",
+          "fluid_quadrature": "gll",
+          "fluid_operator": "matched_full_mass_nodal",
+          "chemistry_quadrature": "gauss_p_plus_1",
+          "chemistry_point_coordinates": true,
+          "br2_eta": 2,
+          "snapshots": false,
+          "csv_snapshots": false,
+          "history_every_steps": 10,
+          "property_model": "cantera"
+        },
+        "kinetic_energy": {
+          "our_initial": 0.09184646752832873,
+          "flexi_initial": 0.091846467528328,
+          "our_final": 0.003910283933778067,
+          "flexi_final": 0.0039111701216465,
+          "max_abs_difference": 3.4167798809089933e-06,
+          "final_relative_to_initial_difference": -9.64857868006272e-06
+        },
+        "sampled_median_step_seconds": 0.0365420035,
+        "mean_dt_star": 0.0068073519400953025,
+        "folder": "cantera_1"
+      },
+      {
+        "cells_per_axis": 8,
+        "degree": 1,
+        "flux": "lf",
+        "end_star": 20.0,
+        "property_model": "cantera",
+        "ranks": 4,
+        "reference": {
+          "name": "low_mach_lf_32",
+          "family": "low_mach",
+          "flux": "lf",
+          "cells_per_axis": 32,
+          "degree": 1,
+          "components": 6,
+          "scalar_dofs": 262144,
+          "conservative_dofs": 1572864,
+          "scalar_storage_lower_bound_bytes": 100663296,
+          "parameter_file": "cases/tgv/low_mach_lf_32.prm",
+          "parameter_sha256": "d96510db9d8f729ec0f537687efcbdf7d345c98803f27e065ab81d6cd43e936a",
+          "end_time_star": 0.1,
+          "reference_temperature_K": 350.0,
+          "reference_pressure_Pa": 101325.0,
+          "reference_density_kg_m3": 1.0045577074976244,
+          "reference_sound_speed_m_s": 375.23345024741434,
+          "velocity_scale_m_s": 37.52334502474144,
+          "length_scale_m": 0.00088741721970266,
+          "box_side_m": 0.005575806836173912,
+          "flow_time_s": 2.3649736427217015e-05,
+          "mach_reference": 0.1,
+          "reynolds_reference": 1600.0,
+          "gamma_reference": 1.3959227046462372,
+          "viscosity_reference_Pa_s": 2.0906643119468944e-05,
+          "prandtl_reference": 0.7160758455774435
+        },
+        "flexi_input": "/mnt/e/DGFEM Combustion/abishek-dg-3d-2/results/tgv_properties8/cantera_2/flexi/parameter.ini",
+        "model_differences": [
+          "FLEXI: constant gamma, constant viscosity, fixed Prandtl",
+          "Our solver: Cantera temperature-dependent thermodynamics and transport",
+          "FLEXI: low-storage RK3-3; our solver: SSPRK3",
+          "Different DG viscous formulations/aliasing can produce resolution-dependent differences"
+        ],
+        "purpose": "Nonreacting cross-code comparison; not an identical-model regression",
+        "flexi_commit": "8983bcb13f3fe8337bbef1cde672bc18221f0a1b",
+        "flexi_dirty": "",
+        "binary_sha256": "ce069b452991b96b2a8be286e2528cdc600c0f6d762b782b3f072c6cb228286f",
+        "flexi_binary_sha256": "7355ac15f43293158bd0a6e326547a753f456648231183f6b14f72b92a813cd9",
+        "flexi_wall_seconds": 9.7162559219978,
+        "our_status": {
+          "completed": true,
+          "time": 0.0004729947285443403,
+          "steps": 2938,
+          "rejected_steps": 0,
+          "wall_seconds": 116.74555015,
+          "mpi_ranks": 4,
+          "error": ""
+        },
+        "our_wall_seconds": 118.16610352000134,
+        "our_configuration": {
+          "dimension": 3,
+          "degree": 1,
+          "components": 6,
+          "cells": 512,
+          "integrator": "ssprk3",
+          "flux": "lf",
+          "mass": "exact",
+          "initial_projection": "nodal",
+          "correction": "aswin",
+          "fluid_quadrature": "gll",
+          "fluid_operator": "matched_full_mass_nodal",
+          "chemistry_quadrature": "gauss_p_plus_1",
+          "chemistry_point_coordinates": true,
+          "br2_eta": 2,
+          "snapshots": false,
+          "csv_snapshots": false,
+          "history_every_steps": 10,
+          "property_model": "cantera"
+        },
+        "kinetic_energy": {
+          "our_initial": 0.09184646752832873,
+          "flexi_initial": 0.091846467528328,
+          "our_final": 0.003910283933778067,
+          "flexi_final": 0.0039111701216465,
+          "max_abs_difference": 3.4167798809089933e-06,
+          "final_relative_to_initial_difference": -9.64857868006272e-06
+        },
+        "sampled_median_step_seconds": 0.0366745745,
+        "mean_dt_star": 0.0068073519400953025,
+        "folder": "cantera_2"
+      },
+      {
+        "cells_per_axis": 8,
+        "degree": 1,
+        "flux": "lf",
+        "end_star": 20.0,
+        "property_model": "constant",
+        "ranks": 4,
+        "reference": {
+          "name": "low_mach_lf_32",
+          "family": "low_mach",
+          "flux": "lf",
+          "cells_per_axis": 32,
+          "degree": 1,
+          "components": 6,
+          "scalar_dofs": 262144,
+          "conservative_dofs": 1572864,
+          "scalar_storage_lower_bound_bytes": 100663296,
+          "parameter_file": "cases/tgv/low_mach_lf_32.prm",
+          "parameter_sha256": "d96510db9d8f729ec0f537687efcbdf7d345c98803f27e065ab81d6cd43e936a",
+          "end_time_star": 0.1,
+          "reference_temperature_K": 350.0,
+          "reference_pressure_Pa": 101325.0,
+          "reference_density_kg_m3": 1.0045577074976244,
+          "reference_sound_speed_m_s": 375.23345024741434,
+          "velocity_scale_m_s": 37.52334502474144,
+          "length_scale_m": 0.00088741721970266,
+          "box_side_m": 0.005575806836173912,
+          "flow_time_s": 2.3649736427217015e-05,
+          "mach_reference": 0.1,
+          "reynolds_reference": 1600.0,
+          "gamma_reference": 1.3959227046462372,
+          "viscosity_reference_Pa_s": 2.0906643119468944e-05,
+          "prandtl_reference": 0.7160758455774435
+        },
+        "flexi_input": "/mnt/e/DGFEM Combustion/abishek-dg-3d-2/results/tgv_properties8/constant_2/flexi/parameter.ini",
+        "model_differences": [
+          "FLEXI: constant gamma, constant viscosity, fixed Prandtl",
+          "Our solver: constant gamma/viscosity/Pr, passive species without molecular diffusion; reference energy offset retained",
+          "FLEXI: low-storage RK3-3; our solver: SSPRK3",
+          "Different DG viscous formulations/aliasing can produce resolution-dependent differences"
+        ],
+        "purpose": "Nonreacting cross-code comparison; not an identical-model regression",
+        "flexi_commit": "8983bcb13f3fe8337bbef1cde672bc18221f0a1b",
+        "flexi_dirty": "",
+        "binary_sha256": "ce069b452991b96b2a8be286e2528cdc600c0f6d762b782b3f072c6cb228286f",
+        "flexi_binary_sha256": "7355ac15f43293158bd0a6e326547a753f456648231183f6b14f72b92a813cd9",
+        "flexi_wall_seconds": 9.7238151140009,
+        "our_status": {
+          "completed": true,
+          "time": 0.0004729947285443403,
+          "steps": 2938,
+          "rejected_steps": 0,
+          "wall_seconds": 74.572312244,
+          "mpi_ranks": 4,
+          "error": ""
+        },
+        "our_wall_seconds": 76.58313212199937,
+        "our_configuration": {
+          "dimension": 3,
+          "degree": 1,
+          "components": 6,
+          "cells": 512,
+          "integrator": "ssprk3",
+          "flux": "lf",
+          "mass": "exact",
+          "initial_projection": "nodal",
+          "correction": "aswin",
+          "fluid_quadrature": "gll",
+          "fluid_operator": "matched_full_mass_nodal",
+          "chemistry_quadrature": "gauss_p_plus_1",
+          "chemistry_point_coordinates": true,
+          "br2_eta": 2,
+          "snapshots": false,
+          "csv_snapshots": false,
+          "history_every_steps": 10,
+          "property_model": "constant",
+          "constant_properties": {
+            "R": 288.18653009108954,
+            "cv": 727.8858391023276,
+            "cp": 1016.0723691934172,
+            "gamma": 1.3959227046462375,
+            "energy_offset": -303081.94808213727,
+            "viscosity": 2.0906643119468944e-05,
+            "conductivity": 0.029665380472581056,
+            "Pr": 0.7160758455774436,
+            "reference_temperature": 350,
+            "reference_density": 1.0045577074976244,
+            "species_diffusion": false
+          }
+        },
+        "kinetic_energy": {
+          "our_initial": 0.09184646752832873,
+          "flexi_initial": 0.091846467528328,
+          "our_final": 0.00391053938410139,
+          "flexi_final": 0.0039111701216465,
+          "max_abs_difference": 3.126040533242558e-06,
+          "final_relative_to_initial_difference": -6.8673032516491825e-06
+        },
+        "sampled_median_step_seconds": 0.023403720000000003,
+        "mean_dt_star": 0.0068073519400953025,
+        "folder": "constant_2"
+      }
+    ]
+  },
+  "tgv_analyses": [
+    {
+      "folder": "results/tgv_properties8/constant_1/ours",
+      "analysis": {
+        "completed": true,
+        "integrator": "ssprk3",
+        "flux": "lf",
+        "steps": 2938,
+        "end_time_star": 20.0,
+        "kinetic_energy_star_initial": 0.09184646752832873,
+        "kinetic_energy_star_final": 0.00391053938410139,
+        "max_mach": 0.09041930505397348,
+        "maximum_temperature_K": 352.8939427369614,
+        "minimum_temperature_K": 349.3829178105466,
+        "maximum_mean_heat_release_W_m3": 0.0,
+        "relative_mass_change": -1.9197984010379588e-13,
+        "relative_total_energy_change": 1.2931618251607575e-13,
+        "implicit_iterations": 0,
+        "diagnostic_records": 295,
+        "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated."
+      }
+    },
+    {
+      "folder": "results/tgv_properties8/cantera_1/ours",
+      "analysis": {
+        "completed": true,
+        "integrator": "ssprk3",
+        "flux": "lf",
+        "steps": 2938,
+        "end_time_star": 20.0,
+        "kinetic_energy_star_initial": 0.09184646752832873,
+        "kinetic_energy_star_final": 0.003910283933778067,
+        "max_mach": 0.09041936171711991,
+        "maximum_temperature_K": 352.89260237982666,
+        "minimum_temperature_K": 349.38286211724176,
+        "maximum_mean_heat_release_W_m3": 0.0,
+        "relative_mass_change": -1.925878522656448e-13,
+        "relative_total_energy_change": 1.2931618251607575e-13,
+        "implicit_iterations": 0,
+        "diagnostic_records": 295,
+        "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated."
+      }
+    },
+    {
+      "folder": "results/tgv_properties8/cantera_2/ours",
+      "analysis": {
+        "completed": true,
+        "integrator": "ssprk3",
+        "flux": "lf",
+        "steps": 2938,
+        "end_time_star": 20.0,
+        "kinetic_energy_star_initial": 0.09184646752832873,
+        "kinetic_energy_star_final": 0.003910283933778067,
+        "max_mach": 0.09041936171711991,
+        "maximum_temperature_K": 352.89260237982666,
+        "minimum_temperature_K": 349.38286211724176,
+        "maximum_mean_heat_release_W_m3": 0.0,
+        "relative_mass_change": -1.925878522656448e-13,
+        "relative_total_energy_change": 1.2931618251607575e-13,
+        "implicit_iterations": 0,
+        "diagnostic_records": 295,
+        "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated."
+      }
+    },
+    {
+      "folder": "results/tgv_properties8/constant_2/ours",
+      "analysis": {
+        "completed": true,
+        "integrator": "ssprk3",
+        "flux": "lf",
+        "steps": 2938,
+        "end_time_star": 20.0,
+        "kinetic_energy_star_initial": 0.09184646752832873,
+        "kinetic_energy_star_final": 0.00391053938410139,
+        "max_mach": 0.09041930505397348,
+        "maximum_temperature_K": 352.8939427369614,
+        "minimum_temperature_K": 349.3829178105466,
+        "maximum_mean_heat_release_W_m3": 0.0,
+        "relative_mass_change": -1.9197984010379588e-13,
+        "relative_total_energy_change": 1.2931618251607575e-13,
+        "implicit_iterations": 0,
+        "diagnostic_records": 295,
+        "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated."
+      }
+    }
+  ],
+  "previous_validation": "verification/validation/consistent_20261113.json",
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  }
+}

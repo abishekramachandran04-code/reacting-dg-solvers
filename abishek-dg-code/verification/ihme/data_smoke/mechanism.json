@@ -1,0 +1,28 @@
+{
+  "kinetics_source": "https://rdeiterding.website/detsim/node_mech.html",
+  "kinetics_reference": "Westbrook, Combustion and Flame 46 (1982) 191-210",
+  "chemkin_sha256": "47f1fbeb90d5f7c139c247832cbcce7edeeaa9ca5b9e4d84489b791220981faa",
+  "species_source_sha256": "aa683d6443ad446f1e66bfb1dc48e22a32debbf00e9bb691c40484b85a48b320",
+  "yaml_sha256": "4e319c96221bb3d8d98886a5c28c024ed0fceaeac9b41a09d721b32baaec5e97",
+  "cantera_version": "3.2.0",
+  "species": [
+    "O2",
+    "H2",
+    "H2O",
+    "O",
+    "H",
+    "OH",
+    "HO2",
+    "H2O2",
+    "AR"
+  ],
+  "one_way_reactions": 34,
+  "explicit_forward_reverse_pairs": 17,
+  "dependent_species": "AR",
+  "thermo_transport_identity_to_paper": "UNVERIFIED",
+  "argon_interval_continuation": "300 -> 200 K, identical constant monatomic NASA coefficients",
+  "differences_corrected_from_supplied_local_reaction_list": [
+    "OH+O2 -> HO2+O: Ea=56160 cal/mol, not the local 56610",
+    "All 12 three-body entries use O2 efficiency 0.4 and H2O efficiency 6.5"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-14",
+  "case": "8^3 p2 LF SSPRK3 Cantera nonreacting conservative gradients",
+  "binary_sha256": "bed378f9a9a7fc86c182f08a19f03b12ea64950bdda5381bd53557fc2176007a",
+  "original_failure": {
+    "completed": false,
+    "time": 0.00015143735223843217,
+    "steps": 1664,
+    "rejected_steps": 44,
+    "wall_seconds": 185.991437213,
+    "mpi_ranks": 4,
+    "error": "Time step underflow"
+  },
+  "original_failure_time_star": 6.403342071252529,
+  "diagnostic_executable": "build/diagnose_tgv",
+  "diagnostic_source": "build/diagnose_tgv.cc",
+  "diagnostic_results": {
+    "tgv_diagnostic": {
+      "first_rejected_time_star": 6.40202733714714,
+      "first_reported_bad_temperature_K": 299.8899065123528
+    },
+    "tgv_diagnostic_cfl04": {
+      "first_rejected_time_star": 6.401653785262654,
+      "first_reported_bad_temperature_K": 299.9953215115416
+    }
+  },
+  "timestep_control": "CFL 0.4 restarted from a saved CFL 0.8 state near t*=5.9; not a full fresh low-CFL run.",
+  "established_cause": "A nodal temperature crosses the pinned thermodynamic lower limit of 300 K. Aswin rejects the fluid state; retry halving stalls at that boundary.",
+  "leading_spatial_hypothesis": "Nonlinear aliasing in the unstabilized nodal advection operator; consistent with growing nodal temperature oscillations and FLEXI TGV guidance. No dealiased fix has been validated.",
+  "reference": "https://github.com/flexi-framework/flexi/blob/8983bcb13f3fe8337bbef1cde672bc18221f0a1b/docs/documentation/04_tutorials/05_tgv/index.md",
+  "production_numerics_changed": false,
+  "workflow_failure_message_test_passed": true,
+  "message": "8^3 p=2 failed at t*=6.4033421: Time step underflow\nLast rejection: Retry at t=0.000151437 dt=1.24488e-20: Rank 1: Aswin nodal clipping leaves an inadmissible state\nSolver log: /mnt/e/DGFEM Combustion/abishek-dg-3d-2/build/tgv_failure_message_check/n8_p2/attempt_01/low_mach_lf_8_p2/run.log\nLauncher log: /mnt/e/DGFEM Combustion/abishek-dg-3d-2/build/tgv_failure_message_check/n8_p2/attempt_01/launcher.log",
+  "full_campaign_restarted": false
+}

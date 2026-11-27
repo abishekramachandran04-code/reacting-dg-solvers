@@ -1,0 +1,20 @@
+# Nonreacting N2 Riemann problem using the same reactive Euler code path.
+mechanism h2o2.mech
+output_prefix output/shock
+cells 80
+degree 2
+x_left 0
+x_right 1
+interface 0.5
+final_time 1e-5
+cfl 0.04
+max_steps 10000
+output_every 20
+flux hllc
+limiter 1
+jump_threshold 0.08
+left 1 0 1000 0 0 0 0 0 0 0 0 0 1
+right 0.125 0 800 0 0 0 0 0 0 0 0 0 1
+
+# Explicit Euler choice; the executable defaults to BR2.
+viscous none

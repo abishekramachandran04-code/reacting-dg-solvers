@@ -1,0 +1,3 @@
+-r ../requirements.txt
+# Only needed for analyze.py --plot:
+matplotlib>=3.7

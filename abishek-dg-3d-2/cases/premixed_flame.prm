@@ -1,0 +1,29 @@
+subsection Mesh
+  set cells = 64,1,1
+  set upper = 0.03,0.0001,0.0001
+  set periodic = false,true,true
+  set degree = 2
+end
+subsection Initial
+  set type = profile
+  set profile = verification/reference_suite/data/flame_initial.csv
+end
+subsection Boundary
+  subsection x lower
+    set fluid = prescribed
+    set viscous = prescribed
+  end
+  subsection x upper
+    set fluid = pressure_outlet
+    set pressure = 101325
+    set viscous = extrapolate
+  end
+end
+subsection Time
+  set integrator = imex_cd
+  set final time = 1e-8
+  set dt max = 1e-9
+end
+subsection Output
+  set directory = results/premixed_flame
+end

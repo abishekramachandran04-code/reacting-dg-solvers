@@ -1,0 +1,59 @@
+subsection Mesh
+  set cells = 8,8,8
+  set lower = 0,0,0
+  set upper = 0.0011152198130014172,0.0011152198130014172,0.0011152198130014172
+  set periodic = true,true,true
+  set degree = 1
+end
+subsection Physics
+  set mechanism = cases/LiDryer.yaml
+  set reacting = true
+  set diffusion = true
+  set br2 eta = 4.0
+  set property model = cantera
+end
+subsection Numerics
+  set initial projection = nodal
+  set mass = exact
+  set fluid quadrature = gauss
+  set chemistry quadrature = gauss
+  set correction = ching
+  set flux = hllc
+  set viscous method = br2
+  set chemistry estimator = cantera_bound
+  set viscous gradients = conservative_chain_rule
+  set fluid gauss points = 3
+  set chemistry gauss points = 2
+end
+subsection Initial
+  set type = taylor_green
+  set temperature = 350
+  set pressure = 101325
+  set composition = O2:0.233,N2:0.767
+  set composition basis = mass
+  set profile = verification/tgv/data/reacting_profile.csv
+end
+subsection Taylor Green
+  set length scale = 0.00017749274587319474
+  set velocity scale = 187.61672512370717
+  set reference density = 1.0045577074976244
+  set thermodynamics = profile
+end
+subsection Time
+  set integrator = ssprk3
+  set final time = 9.99999999999e-10
+  set dt = 1e-10
+  set dt max = 1e-10
+  set cfl = 0.15
+  set diffusion cfl = 0.5
+  set chemistry cfl = 0.5
+  set max steps = 10
+  set max retries = 0
+end
+subsection Output
+  set directory = __OUTPUT_DIRECTORY__
+  set every steps = 10
+  set history every steps = 1
+  set snapshots = false
+  set csv snapshots = false
+end

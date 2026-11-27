@@ -1,0 +1,101 @@
+{
+  "prepared_utc": "2026-11-13T05:52:32.5615234Z",
+  "prepared_cases": 8,
+  "parsed_large_resolutions": [
+    32,
+    64
+  ],
+  "large_grid_simulations_executed": 0,
+  "method": "ssprk3",
+  "default_degree": 1,
+  "default_end_time_star": 0.1,
+  "reference_reynolds": 1600,
+  "selected_mach_numbers": [
+    0.1,
+    0.5
+  ],
+  "core_tests": {
+    "passed": true,
+    "log": "build/tgv-ctest.log",
+    "categories_per_rank": 12,
+    "ranks": [
+      1,
+      2,
+      4
+    ]
+  },
+  "smoke_checks": [
+    {
+      "completed": true,
+      "steps": 3,
+      "flux": "lf",
+      "path": "build/tgv_smoke_low/low_mach_lf_8_p1_smoke",
+      "implicit_iterations": 0,
+      "grid": "8^3",
+      "ranks": 1
+    },
+    {
+      "completed": true,
+      "steps": 3,
+      "flux": "hllc",
+      "path": "build/tgv_smoke_low/low_mach_hllc_8_p1_smoke",
+      "implicit_iterations": 0,
+      "grid": "8^3",
+      "ranks": 1
+    },
+    {
+      "completed": true,
+      "steps": 3,
+      "flux": "hllc",
+      "path": "build/tgv_smoke_compressible/compressible_hllc_8_p1_smoke",
+      "implicit_iterations": 0,
+      "grid": "8^3",
+      "ranks": 2
+    },
+    {
+      "completed": true,
+      "steps": 3,
+      "flux": "hllc",
+      "path": "build/tgv_smoke_reacting/reacting_hllc_8_p1_smoke",
+      "implicit_iterations": 0,
+      "grid": "8^3",
+      "ranks": 4
+    },
+    {
+      "completed": true,
+      "steps": 3,
+      "flux": "hllc",
+      "path": "build/tgv_snapshot_check/reacting_hllc_8_p1_smoke",
+      "implicit_iterations": 0,
+      "grid": "8^3",
+      "ranks": 2
+    }
+  ],
+  "optional_snapshot_validation": {
+    "report": "build/tgv_snapshot_check/reacting_hllc_8_p1_smoke/analysis.json",
+    "passed": true
+  },
+  "optional_plot_workflow": {
+    "passed": true,
+    "artifact": "build/tgv-plot-smoke.png",
+    "note": "Smoke workflow check only."
+  },
+  "sources": "verification/tgv/references.json",
+  "model_adaptations": [
+    "Cantera variable thermodynamics/transport retained; constant-gamma/Pr reference curves are not an exact model match.",
+    "350 K cold state instead of 300 K to leave thermodynamic-range margin.",
+    "Re=1600 length set from the actual cold-air Cantera viscosity; finite-Mach choices are M=0.5.",
+    "Reacting profile uses Li-Dryer rather than the paper's Boivin mechanism; full HP-equilibrium T and Y are initialized.",
+    "M=0.5 reacting variant is an adaptation, not a numbered Xu-Chen DNS case.",
+    "32/64 cubed Q1 cells and t*=0.1 are laptop startup cases; no DNS-resolution claim."
+  ],
+  "profile": {
+    "rows": 1025,
+    "min_temperature_K": 350.00010019180803,
+    "max_temperature_K": 1985.116571681821,
+    "maximum_HP_enthalpy_error_J_kg": 7.651877240277827E-06,
+    "profile_sha256": "6be524d90ba72463bb6cdeb1ffa9b43a2de76bd0c77e137bcb852b40ef990813",
+    "construction": "Full HP equilibrium temperature and composition; periodic mirrored table."
+  },
+  "binary_sha256": "754ae24df5003c5e6ac997cd6a82831110c38998c7b5ac002d2f16f0b0b8742c"
+}

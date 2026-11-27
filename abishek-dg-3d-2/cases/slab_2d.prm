@@ -1,0 +1,25 @@
+# Genuine 3D solve with one thin periodic z cell. All data are uniform in z.
+subsection Mesh
+  set cells = 8,8,1
+  set upper = 0.001,0.001,0.00001
+  set periodic = true,true,true
+  set degree = 1
+end
+subsection Physics
+  set reacting = false
+  set diffusion = false
+end
+subsection Initial
+  set type = density_wave
+  set velocity = 100,50,0
+  set wave direction = 0
+  set temperature = 900
+end
+subsection Time
+  set integrator = ssprk3
+  set final time = 1e-8
+  set dt max = 1e-10
+end
+subsection Output
+  set directory = results/slab_2d
+end

@@ -1,0 +1,11 @@
+{
+  "source": "abishek-dg-code/verification/results/aswin_pelec_baseline_20261031_152952_788702/references",
+  "files": {
+    "flame_initial.csv": "85eeb25bfa0dedaf3a2b7d7f49e0258f429cbba4aca3c16764402dae9d217bd1",
+    "flame.json": "00f1c2b4a6a959492f8927a13d3cbc033af53539b897453c73308e2944471893",
+    "ignition_reference.csv": "8bffb40ad7a7d0020009e3f55873c6315f1424038a738b73987fc16de4c5bbd0",
+    "ignition.json": "11fb654cc6d9d82621e572e23ed6758868f73bd57667e7e78b9012d16f7a2bf4",
+    "pelec_profiles.npz": "75e08d42c4596305db427bffa57c944e0a2a04c600b4aea9cfea03797daa29ca"
+  },
+  "description": "Copied independent 1D reference assets; not evidence that new 3D benchmarks have passed."
+}

@@ -1,0 +1,38 @@
+{
+  "paper": "An asynchronous discontinuous Galerkin method for combustion simulations",
+  "authors": ["Aswin Kumar Arumugam", "Konduri Aditya"],
+  "arxiv": "2501.01747v1",
+  "target_algorithm": "SA (synchronous DG)",
+  "autoignition": {
+    "section": "5.1", "figure": "4",
+    "phi": 0.4895, "temperature_K": 600.0, "peak_temperature_K": 1200.0,
+    "length_m": 0.005, "length_source": "Figure 4 horizontal axis",
+    "snapshot_time_s": 0.00014, "cells": 128, "degree": 1,
+    "flux": "lf", "boundary": "periodic", "time_integrator": "explicit RK2",
+    "mechanism": "Li et al. (2004), reference 30", "species": 9, "reactions": 21,
+    "pressure_Pa": null, "gaussian_sigma_m": null,
+    "initial_velocity_m_per_s": null, "air_nitrogen_oxygen_molar_ratio": null,
+    "profiles_available": "Figure only; no tabulated values in PDF"
+  },
+  "detonation": {
+    "section": "5.2", "table": "2", "figure": "6",
+    "molar_ratio": {"H2": 2, "O2": 1, "AR": 7},
+    "upstream_pressure_Pa": 6670.0, "upstream_temperature_K": 298.0,
+    "length_m": 0.2, "cells": 2000, "degree": 2, "flux": "hllc",
+    "boundary": "supersonic outflow at both ends", "limiter": "standard WENO",
+    "mechanism": "Westbrook (1982), reference 34", "species": 9, "reactions": 34,
+    "initialization": "CJ normal shock near left boundary using SDToolbox",
+    "shock_position_m": null, "snapshot_time_s": null,
+    "SA": {"speed_m_per_s": 1610.0, "vn_pressure_Pa": 173330.0,
+           "vn_temperature_K": 1889.8}
+  },
+  "transport": "mixture-averaged, no Soret term in Eq. (3)",
+  "current_model_differences": [
+    "Supplied mechanism has 10 species and 29 reactions; kinetics differ.",
+    "IMEX ARK3 replaces explicit RK; SIPG/BR2 replace local DG transport.",
+    "Current limiter differs from the paper's standard WENO.",
+    "Autoignition pressure, Gaussian sigma, zero initial velocity and air composition are explicit assumptions.",
+    "Detonation defaults to 300 K because current NASA bounds exclude 298 K.",
+    "Detonation uses current characteristic references and zero transport flux at both ends."
+  ]
+}

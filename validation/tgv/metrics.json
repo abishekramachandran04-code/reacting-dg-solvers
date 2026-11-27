@@ -1,0 +1,330 @@
+{
+  "LF8": {
+    "summary": {
+      "completed": true,
+      "integrator": "ssprk3",
+      "flux": "lf",
+      "steps": 7429,
+      "end_time_star": 20.0,
+      "kinetic_energy_star_initial": 0.12499885713110317,
+      "kinetic_energy_star_final": 0.025681827227750215,
+      "max_mach": 0.1493648541675631,
+      "maximum_temperature_K": 352.2394274482806,
+      "minimum_temperature_K": 347.2040305888414,
+      "maximum_mean_heat_release_W_m3": 0.0,
+      "relative_mass_change": -4.870177416409829e-13,
+      "relative_total_energy_change": 3.3187705080925614e-13,
+      "implicit_iterations": 0,
+      "diagnostic_records": 744,
+      "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated."
+    },
+    "wall_seconds": 6568.812062256,
+    "mean_dt_star": 0.0026921523758244715,
+    "mean_wall_per_step": 0.8842121499873469,
+    "rejected_steps": 0,
+    "comparisons": {
+      "kinetic_energy_star_raw": {
+        "relative_L2_percent": 6.398866740503917,
+        "own_at_ref_end": 0.02570085489837461,
+        "ref_at_end": 0.0215673592481,
+        "end_error_percent": 19.165515827528836,
+        "own_peak": 0.12499885713110317,
+        "own_peak_time": 0.0,
+        "ref_peak": 0.125,
+        "ref_peak_time": 0.0,
+        "peak_error_percent": -0.0009142951174601066
+      },
+      "kinetic_decay_star_raw": {
+        "relative_L2_percent": 35.573271841690165,
+        "own_at_ref_end": 0.001902480348612966,
+        "ref_at_end": 0.001873496392,
+        "end_error_percent": 1.5470516376081767,
+        "own_peak": 0.011674281919880292,
+        "own_peak_time": 6.8414584450828215,
+        "ref_peak": 0.012857528187,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": -9.202750714682983
+      },
+      "enstrophy_star_raw": {
+        "relative_L2_percent": 55.385025307131144,
+        "own_at_ref_end": 1.1065622135911493,
+        "ref_at_end": 1.49879524842,
+        "end_error_percent": -26.169887797705194,
+        "own_peak": 4.212567933174728,
+        "own_peak_time": 6.63166109278806,
+        "ref_peak": 10.2861271303,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": -59.04612222061982
+      }
+    }
+  },
+  "LF16": {
+    "summary": {
+      "completed": true,
+      "integrator": "ssprk3",
+      "flux": "lf",
+      "steps": 15694,
+      "end_time_star": 20.0,
+      "kinetic_energy_star_initial": 0.12499998189255747,
+      "kinetic_energy_star_final": 0.021974939114211108,
+      "max_mach": 0.1400086127449362,
+      "maximum_temperature_K": 351.18104819706326,
+      "minimum_temperature_K": 348.04851740561116,
+      "maximum_mean_heat_release_W_m3": 0.0,
+      "relative_mass_change": -7.706554151435031e-13,
+      "relative_total_energy_change": 5.245064362852023e-13,
+      "implicit_iterations": 0,
+      "diagnostic_records": 786,
+      "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+      "enstrophy_lifted_star_peak": 6.724459178397238,
+      "enstrophy_lifted_peak_time_star": 8.368899047934969,
+      "enstrophy_lifting_identity_max_absolute_error": 2.78238803524955e-15,
+      "enstrophy_lifting_cross_min_star": -0.004833369788240985,
+      "enstrophy_lifting_cross_max_star": 0.007130435300753524,
+      "gradient_diagnostics": {
+        "schema_version": 2,
+        "raw_gradient": "conservative_chain_rule",
+        "lifted_gradient": "raw_plus_central_velocity_trace_lifting",
+        "lifting_mass": "exact_full",
+        "lifting_quadrature": "selected_fluid_faces",
+        "lifting_br2_penalty_scaled": false,
+        "periodic_faces_exchanged": true,
+        "enstrophy_weighting": "unweighted_and_density_weighted",
+        "exact_discrete_energy_budget": false
+      }
+    },
+    "wall_seconds": 565.83144606,
+    "mean_dt_star": 0.0012743723716069836,
+    "mean_wall_per_step": 0.036053998092264554,
+    "rejected_steps": 0,
+    "comparisons": {
+      "kinetic_energy_star_raw": {
+        "relative_L2_percent": 3.0827181620547504,
+        "own_at_ref_end": 0.021990840269446518,
+        "ref_at_end": 0.0215673592481,
+        "end_error_percent": 1.9635274605249942,
+        "own_peak": 0.12499998189255747,
+        "own_peak_time": 0.0,
+        "ref_peak": 0.125,
+        "ref_peak_time": 0.0,
+        "peak_error_percent": -1.4485954025200698e-05
+      },
+      "kinetic_decay_star_raw": {
+        "relative_L2_percent": 11.0748325491593,
+        "own_at_ref_end": 0.0015903092111522767,
+        "ref_at_end": 0.001873496392,
+        "end_error_percent": -15.115437748210159,
+        "own_peak": 0.01304027753975201,
+        "own_peak_time": 8.846538242029611,
+        "ref_peak": 0.012857528187,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": 1.421341256998243
+      },
+      "enstrophy_star_raw": {
+        "relative_L2_percent": 31.81044549848101,
+        "own_at_ref_end": 1.1283304221433579,
+        "ref_at_end": 1.49879524842,
+        "end_error_percent": -24.717507389163305,
+        "own_peak": 6.720784522964619,
+        "own_peak_time": 8.368899047934969,
+        "ref_peak": 10.2861271303,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": -34.66166188859262
+      },
+      "enstrophy_star_lifted": {
+        "relative_L2_percent": 31.77132708115405,
+        "own_at_ref_end": 1.1280640030074285,
+        "ref_at_end": 1.49879524842,
+        "end_error_percent": -24.73528294164189,
+        "own_peak": 6.724459178397238,
+        "own_peak_time": 8.368899047934969,
+        "ref_peak": 10.2861271303,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": -34.62593750578002
+      }
+    }
+  },
+  "LF32": {
+    "summary": {
+      "completed": true,
+      "integrator": "ssprk3",
+      "flux": "lf",
+      "steps": 34890,
+      "end_time_star": 20.0,
+      "kinetic_energy_star_initial": 0.12499999971608373,
+      "kinetic_energy_star_final": 0.018760590853378993,
+      "max_mach": 0.16581406374414284,
+      "maximum_temperature_K": 350.8487927070589,
+      "minimum_temperature_K": 348.50222463228516,
+      "maximum_mean_heat_release_W_m3": 0.0,
+      "relative_mass_change": -1.7129222629688634e-12,
+      "relative_total_energy_change": 1.1663285133489883e-12,
+      "implicit_iterations": 0,
+      "diagnostic_records": 1746,
+      "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+      "enstrophy_lifted_star_peak": 8.602494037033063,
+      "enstrophy_lifted_peak_time_star": 10.471538035042421,
+      "enstrophy_lifting_identity_max_absolute_error": 6.704272553781365e-15,
+      "enstrophy_lifting_cross_min_star": -0.008245839436780297,
+      "enstrophy_lifting_cross_max_star": 0.0038253033060777365,
+      "gradient_diagnostics": {
+        "schema_version": 2,
+        "raw_gradient": "conservative_chain_rule",
+        "lifted_gradient": "raw_plus_central_velocity_trace_lifting",
+        "lifting_mass": "exact_full",
+        "lifting_quadrature": "selected_fluid_faces",
+        "lifting_br2_penalty_scaled": false,
+        "periodic_faces_exchanged": true,
+        "enstrophy_weighting": "unweighted_and_density_weighted",
+        "exact_discrete_energy_budget": false
+      }
+    },
+    "wall_seconds": 6659.481197436,
+    "mean_dt_star": 0.0005732301519059903,
+    "mean_wall_per_step": 0.19087077092106622,
+    "rejected_steps": 0,
+    "comparisons": {
+      "kinetic_energy_star_raw": {
+        "relative_L2_percent": 3.2220681484422573,
+        "own_at_ref_end": 0.018777998430113896,
+        "ref_at_end": 0.0215673592481,
+        "end_error_percent": -12.93325152096141,
+        "own_peak": 0.12499999971608373,
+        "own_peak_time": 0.0,
+        "ref_peak": 0.125,
+        "ref_peak_time": 0.0,
+        "peak_error_percent": -2.2713301239818406e-07
+      },
+      "kinetic_decay_star_raw": {
+        "relative_L2_percent": 9.781265228206907,
+        "own_at_ref_end": 0.0017417285402198893,
+        "ref_at_end": 0.001873496392,
+        "end_error_percent": -7.0332589025936425,
+        "own_peak": 0.012507929319056643,
+        "own_peak_time": 10.437295862400953,
+        "ref_peak": 0.012857528187,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": -2.7190208169003305
+      },
+      "enstrophy_star_raw": {
+        "relative_L2_percent": 10.956627506202375,
+        "own_at_ref_end": 1.3540591442006855,
+        "ref_at_end": 1.49879524842,
+        "end_error_percent": -9.656829668488232,
+        "own_peak": 8.601716176682157,
+        "own_peak_time": 10.471538035042421,
+        "ref_peak": 10.2861271303,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": -16.375560327813265
+      },
+      "enstrophy_star_lifted": {
+        "relative_L2_percent": 10.96683366452978,
+        "own_at_ref_end": 1.3536594281421794,
+        "ref_at_end": 1.49879524842,
+        "end_error_percent": -9.683498825528025,
+        "own_peak": 8.602494037033063,
+        "own_peak_time": 10.471538035042421,
+        "ref_peak": 10.2861271303,
+        "ref_peak_time": 8.97,
+        "peak_error_percent": -16.36799810015408
+      }
+    }
+  },
+  "COMP32": {
+    "summary": {
+      "completed": true,
+      "integrator": "ssprk3",
+      "flux": "hllc",
+      "steps": 50964,
+      "end_time_star": 20.0,
+      "kinetic_energy_star_initial": 0.12499999971629892,
+      "kinetic_energy_star_final": 0.02047920246553825,
+      "max_mach": 0.8001238115415069,
+      "maximum_temperature_K": 367.4506092445009,
+      "minimum_temperature_K": 314.45946644901755,
+      "maximum_mean_heat_release_W_m3": 0.0,
+      "relative_mass_change": -2.2894564569581312e-12,
+      "relative_total_energy_change": 1.9122867106429753e-12,
+      "implicit_iterations": 0,
+      "diagnostic_records": 2550,
+      "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+      "enstrophy_lifted_star_peak": 8.274965749816333,
+      "enstrophy_lifted_peak_time_star": 9.130511712455526,
+      "enstrophy_lifting_identity_max_absolute_error": 6.827871601444713e-15,
+      "enstrophy_lifting_cross_min_star": -0.2716757473493478,
+      "enstrophy_lifting_cross_max_star": 0.0010836208082837151,
+      "gradient_diagnostics": {
+        "schema_version": 2,
+        "raw_gradient": "conservative_chain_rule",
+        "lifted_gradient": "raw_plus_central_velocity_trace_lifting",
+        "lifting_mass": "exact_full",
+        "lifting_quadrature": "selected_fluid_faces",
+        "lifting_br2_penalty_scaled": false,
+        "periodic_faces_exchanged": true,
+        "enstrophy_weighting": "unweighted_and_density_weighted",
+        "exact_discrete_energy_budget": false
+      }
+    },
+    "wall_seconds": 18502.430048482,
+    "mean_dt_star": 0.0003924338748920807,
+    "mean_wall_per_step": 0.363049015942273,
+    "rejected_steps": 0,
+    "comparisons": {
+      "kinetic_energy_star_raw": {
+        "relative_L2_percent": 2.6814135459610724,
+        "own_at_ref_end": 0.02048963255502266,
+        "ref_at_end": 0.0224587198699,
+        "end_error_percent": -8.767584823551688,
+        "own_peak": 0.12505283450832386,
+        "own_peak_time": 1.5279460009537247,
+        "ref_peak": 0.125070829402,
+        "ref_peak_time": 1.54959928381,
+        "peak_error_percent": -0.014387762328105236
+      },
+      "solenoidal_dissipation_star_raw": {
+        "relative_L2_percent": 10.762299302295647,
+        "own_at_ref_end": 0.0018819085245433262,
+        "ref_at_end": 0.00210041962071,
+        "end_error_percent": -10.403211530313694,
+        "own_peak": 0.010440809193167675,
+        "own_peak_time": 9.14475368880949,
+        "ref_peak": 0.0117365402744,
+        "ref_peak_time": 9.24880023983,
+        "peak_error_percent": -11.040145144464775
+      },
+      "solenoidal_dissipation_star_lifted": {
+        "relative_L2_percent": 11.518627985421888,
+        "own_at_ref_end": 0.0018656967123769172,
+        "ref_at_end": 0.00210041962071,
+        "end_error_percent": -11.17504835789621,
+        "own_peak": 0.01028702048346225,
+        "own_peak_time": 9.137628024684847,
+        "ref_peak": 0.0117365402744,
+        "ref_peak_time": 9.24880023983,
+        "peak_error_percent": -12.350486234000947
+      },
+      "dilatational_dissipation_star_raw": {
+        "relative_L2_percent": 701.5969951619187,
+        "own_at_ref_end": 2.304260879728893e-06,
+        "ref_at_end": 3.42139066829e-07,
+        "end_error_percent": 573.4866325220191,
+        "own_peak": 5.750544553246321e-05,
+        "own_peak_time": 8.598348244411529,
+        "ref_peak": 7.53653923794e-06,
+        "ref_peak_time": 8.64899942431,
+        "peak_error_percent": 663.0219085568174
+      },
+      "dilatational_dissipation_star_lifted": {
+        "relative_L2_percent": 349.7133304356287,
+        "own_at_ref_end": 1.28051768951648e-06,
+        "ref_at_end": 3.42139066829e-07,
+        "end_error_percent": 274.2681890684172,
+        "own_peak": 3.215346982992465e-05,
+        "own_peak_time": 8.619424254209848,
+        "ref_peak": 7.53653923794e-06,
+        "ref_peak_time": 8.64899942431,
+        "peak_error_percent": 326.63441156200116
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+mechanism h2o2.mech
+output_prefix output/contact
+cells 40
+degree 2
+x_left 0
+x_right 1
+interface 0.5
+final_time 0.00002
+cfl 0.05
+max_steps 10000
+output_every 20
+flux lf
+limiter 1
+jump_threshold 0.08
+# H2 and N2, each pure, no active H2/O2 reactions.
+left 0.081853 50 500 1 0 0 0 0 0 0 0 0 0
+right 1.137977 50 500 0 0 0 0 0 0 0 0 0 1
+
+# Explicit Euler choice; the executable defaults to BR2.
+viscous none

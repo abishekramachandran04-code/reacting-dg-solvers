@@ -1,0 +1,19 @@
+subsection Mesh
+  set cells = 8,8,8
+  set upper = 0.001,0.001,0.001
+  set degree = 1
+end
+subsection Initial
+  set type = hotspot
+  set temperature = 1100
+  set amplitude = 0.15
+  set radius = 0.00015
+end
+subsection Time
+  set integrator = imex_cd
+  set final time = 1e-7
+  set dt max = 1e-9
+end
+subsection Output
+  set directory = results/hotspot
+end

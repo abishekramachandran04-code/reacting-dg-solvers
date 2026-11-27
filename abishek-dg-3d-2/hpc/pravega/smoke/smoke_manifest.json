@@ -1,0 +1,37 @@
+{
+  "purpose": "Compute-node compatibility smoke, not a benchmark",
+  "steps_per_case": 10,
+  "max_retries": 0,
+  "nodes": 2,
+  "mpi_ranks_per_node": 48,
+  "runs": [
+    {
+      "name": "low_mach_lf",
+      "template": "cases/tgv/low_mach_lf_32.prm",
+      "template_sha256": "d96510db9d8f729ec0f537687efcbdf7d345c98803f27e065ab81d6cd43e936a",
+      "correction": "aswin",
+      "parameter_sha256": "b4976e135e88929c797835e8aadee21471f3b4a2778a063c961f4b65b2f4ed75"
+    },
+    {
+      "name": "compressible_hllc",
+      "template": "cases/tgv/compressible_hllc_8_p1.prm",
+      "template_sha256": "d6d1a26647aad4e0095815030b365e67e5065f9ddf65e77bd4bac566287762c6",
+      "correction": "aswin",
+      "parameter_sha256": "ec3364f5b6b180063d9e4ee05ee3e0680eb24251624bdd403784b1fad1626f43"
+    },
+    {
+      "name": "reacting_aswin",
+      "template": "cases/tgv/reacting_hllc_8_p1.prm",
+      "template_sha256": "9d9a2765920fa7260020beeacf02aa80264ca9fa5f70ae2993cc65414b42fdd0",
+      "correction": "aswin",
+      "parameter_sha256": "9d3fd3179608aa3cfac6719bdf9b28518f959c01d5b41a50e6d646d96ef18c2a"
+    },
+    {
+      "name": "reacting_ching",
+      "template": "cases/tgv/reacting_hllc_8_p1.prm",
+      "template_sha256": "9d9a2765920fa7260020beeacf02aa80264ca9fa5f70ae2993cc65414b42fdd0",
+      "correction": "ching",
+      "parameter_sha256": "4080e682520eb0c4a27274d68b7b6c47692e5224a42d77fa93bbd351463dc73f"
+    }
+  ]
+}

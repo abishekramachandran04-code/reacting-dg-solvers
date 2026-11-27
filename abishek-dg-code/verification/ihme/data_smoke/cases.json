@@ -1,0 +1,110 @@
+{
+  "paper": {
+    "title": "Discontinuous Galerkin method for multicomponent chemically reacting flows and combustion",
+    "authors": "Yu Lv and Matthias Ihme",
+    "journal": "JCP 270 (2014), 105-137",
+    "doi": "10.1016/j.jcp.2014.03.029",
+    "pdf": "https://web.stanford.edu/group/ihmegroup/cgi-bin/MatthiasIhme/wp-content/papercite-data/pdf/lv2014.pdf"
+  },
+  "premixed": {
+    "paper_case": 8,
+    "section": "5.3.1",
+    "pressure_Pa": 100000.0,
+    "temperature_K": 300.0,
+    "phi": 1.0,
+    "argon_mole_fraction": 0.5,
+    "length_m": 0.03,
+    "front_initial_m": 0.015,
+    "front_temperature_K": 400.0,
+    "left_boundary": "characteristic",
+    "right_boundary": "pressure_outlet",
+    "viscous_boundary": "zero_flux",
+    "diffusion": "br2",
+    "paper_initialization": "fresh mixture left, HP equilibrium products right; both initially at rest",
+    "default_initialization": "paper_step",
+    "initialization_note": "Fresh mixture left and HP-equilibrium products right. No FreeFlame solve or Cantera travelling-profile initialization. Interface location and initially resting product gas are explicit choices where the paper does not fully specify initial data.",
+    "comparison_target": "ihme_published_dg",
+    "reference_figures": [
+      "24(a): OH",
+      "25(a): temperature",
+      "25(c): filled DG flame-speed symbols"
+    ],
+    "time_note": "200 microseconds is a chosen run duration, not a published premixed comparison time or a guarantee of established propagation.",
+    "pilot": {
+      "cells": 150,
+      "degree": 2,
+      "final_time_s": 5e-05,
+      "cfl": 0.15,
+      "dt_max_s": 2e-09
+    },
+    "baseline": {
+      "cells": 300,
+      "degree": 3,
+      "final_time_s": 0.0002,
+      "cfl": 0.13,
+      "dt_max_s": 1e-09
+    },
+    "refined": {
+      "cells": 600,
+      "degree": 3,
+      "final_time_s": 0.0002,
+      "cfl": 0.13,
+      "dt_max_s": 5e-10
+    },
+    "checks": {
+      "flame_speed_relative": 0.05,
+      "temperature_profile_relative_rms": 0.03,
+      "species_profile_absolute_rms": 0.01
+    }
+  },
+  "detonation": {
+    "paper_case": 6,
+    "section": "5.2.2",
+    "pressure_Pa": 6670.0,
+    "temperature_K": 298.0,
+    "mole_ratio": {
+      "H2": 2.0,
+      "O2": 1.0,
+      "AR": 7.0
+    },
+    "length_m": 0.4,
+    "front_initial_m": 0.01,
+    "domain_note": "The paper does not specify this domain length or initial shock coordinate; these are explicit setup choices, not digitized paper values.",
+    "left_boundary": "extrapolate",
+    "right_boundary": "extrapolate",
+    "diffusion": "none",
+    "initialization": "frozen post-shock state left, fresh mixture right, satisfying RH at independently computed equilibrium-CJ speed",
+    "paper_targets": {
+      "speed_m_per_s": 1634.6,
+      "von_neumann_pressure_Pa": 179400.0,
+      "von_neumann_temperature_K": 1926.0,
+      "comparison_time_s": 0.00019
+    },
+    "pilot": {
+      "cells": 2000,
+      "degree": 2,
+      "final_time_s": 2e-05,
+      "cfl": 0.15,
+      "dt_max_s": 2e-09
+    },
+    "baseline": {
+      "cells": 4000,
+      "degree": 3,
+      "final_time_s": 0.00019,
+      "cfl": 0.13,
+      "dt_max_s": 1e-09
+    },
+    "refined": {
+      "cells": 8000,
+      "degree": 3,
+      "final_time_s": 0.00019,
+      "cfl": 0.13,
+      "dt_max_s": 5e-10
+    },
+    "checks": {
+      "speed_relative": 0.02,
+      "von_neumann_pressure_relative": 0.05,
+      "von_neumann_temperature_relative": 0.05
+    }
+  }
+}

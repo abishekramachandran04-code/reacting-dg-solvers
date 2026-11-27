@@ -1,0 +1,73 @@
+{
+  "purpose": "Bounded adaptive performance/compatibility calibration; not a completed TGV",
+  "cells_per_axis": 16,
+  "degree": 3,
+  "scalar_dofs_per_axis": 64,
+  "fluid_gauss_points_per_direction": 6,
+  "chemistry_gauss_points_per_direction": 4,
+  "max_steps": 10,
+  "max_retries": 0,
+  "ranks": 96,
+  "runs": [
+    {
+      "name": "low_mach_lf",
+      "family": "low_mach",
+      "flux": "lf",
+      "correction": "aswin",
+      "flow_time_s": 2.3649736427217015e-05,
+      "cfl": 0.8,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/low_mach_lf_32.prm",
+      "parameter_sha256": "ff7d6b7727f14328fe54f250e623d8c63c2816c157dd3d3f5de45567433dc191"
+    },
+    {
+      "name": "low_mach_hllc",
+      "family": "low_mach",
+      "flux": "hllc",
+      "correction": "aswin",
+      "flow_time_s": 2.3649736427217015e-05,
+      "cfl": 0.8,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/low_mach_hllc_32.prm",
+      "parameter_sha256": "55ed5d5e906e0cc818fe27377f1b79f416425199a249ba0718f251f7984839d1"
+    },
+    {
+      "name": "compressible_hllc",
+      "family": "compressible",
+      "flux": "hllc",
+      "correction": "aswin",
+      "flow_time_s": 9.459894570886809e-07,
+      "cfl": 0.15,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/compressible_hllc_32.prm",
+      "parameter_sha256": "fcf952b0898fe766c8bb41b2eff1e134f8e5b6faab48123bd8731c5b6b5b0612"
+    },
+    {
+      "name": "reacting_aswin",
+      "family": "reacting",
+      "flux": "hllc",
+      "correction": "aswin",
+      "flow_time_s": 9.46039036531327e-07,
+      "cfl": 0.15,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/reacting_hllc_32.prm",
+      "parameter_sha256": "e51f1d33e4016f375cfe619f9ede2e838d67a627c0a428a5c0eadcdb18b9852c"
+    },
+    {
+      "name": "reacting_ching",
+      "family": "reacting",
+      "flux": "hllc",
+      "correction": "ching",
+      "flow_time_s": 9.46039036531327e-07,
+      "cfl": 0.15,
+      "target_time_star": 20,
+      "dt_max_star": 0.01,
+      "template": "cases/tgv/reacting_hllc_32.prm",
+      "parameter_sha256": "92989098d57eea6e8f859819e6ba586bccba25115773ef42f1e8c1dc64e52ca9"
+    }
+  ]
+}

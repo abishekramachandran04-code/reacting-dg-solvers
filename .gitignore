@@ -1,0 +1,62 @@
+# Generated build trees and installed dependencies
+build*/
+cmake-build*/
+CMakeFiles/
+CMakeCache.txt
+Testing/
+cantera-install/
+.validation_deps/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+
+# Simulation output and generated HPC submissions
+results/
+output/
+prepared*/
+production/
+remote run 1/
+driver_*/
+*.log
+console-*.out
+slurm-*.out
+*.vtu
+*.pvtu
+*.vtk
+*.pvd
+core
+core.*
+
+# Compiled and profiling artifacts
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.exe
+*.pdb
+*.gcda
+*.gcno
+callgrind.out.*
+cachegrind.out.*
+
+# Local configuration, transfer packages and editor files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

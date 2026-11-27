@@ -1,0 +1,106 @@
+{
+  "completed_utc": "2026-11-16T08:08:51.158482+00:00",
+  "scope": "Compressible nonreacting TGV initial interpolation convergence",
+  "solver_steps_executed": 0,
+  "final_campaign_initializations": 12,
+  "mesh_order_cases": 9,
+  "campaign": "results/tgv_initial_state_checked_20261116",
+  "build_log": "build/tgv_initial_build.log",
+  "run_log": "build/tgv_initial_audit.log",
+  "auxiliary_binary_sha256": "07e832e52b13643bfcc73a37766eeb79ae644af2c9d25c46324e5e84792e1d92",
+  "existing_solver_binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e",
+  "existing_core_library_sha256": "99dd6e537a653ba34bea444c6d31d50eed8e235a858be1cd8e40bccbb29dea4a",
+  "existing_solver_core_sources_changed": [],
+  "species_corrected_cells": 0,
+  "independent_analytic_quadrature": {
+    "kinetic_energy_star": 0.12500000000000008,
+    "enstrophy_star": 0.37499999999999967,
+    "solenoidal_dissipation_star": 0.0004687499999999996
+  },
+  "production_baseline_absolute_differences": {
+    "kinetic_energy_star": 0.0,
+    "enstrophy_star": 1.1102230246251565e-16,
+    "enstrophy_lifted_star": 1.1102230246251565e-16,
+    "solenoidal_dissipation_lifted_star": 1.0842021724855044e-19,
+    "dilatational_dissipation_lifted_star": 1.6940658945086007e-21
+  },
+  "quadrature_checks": [
+    {
+      "cells_per_axis": 8,
+      "degree": 1,
+      "points": [
+        6,
+        8
+      ],
+      "absolute_differences": {
+        "kinetic_energy_star": 9.006684287271582e-15,
+        "enstrophy_star": 1.9317880628477724e-14,
+        "enstrophy_lifted_star": 1.9262369477246466e-14,
+        "divergence_l2_star": 4.6074255521944e-15,
+        "divergence_lifted_l2_star": 4.621303340002214e-15,
+        "solenoidal_dissipation_star": 3.724234462487708e-17,
+        "solenoidal_dissipation_lifted_star": 3.686287386450715e-17,
+        "dilatational_dissipation_star": 1.0740377771184528e-18,
+        "dilatational_dissipation_lifted_star": 1.0740377771184528e-18,
+        "velocity_relative_l2_error": 8.826273045769994e-15,
+        "gradient_l2_error_star": 1.1685097334179773e-14,
+        "density_relative_l2_error": 8.956897723511048e-14,
+        "temperature_l2_error_K": 9.325873406851315e-14
+      },
+      "passed": true
+    },
+    {
+      "cells_per_axis": 8,
+      "degree": 3,
+      "points": [
+        10,
+        12
+      ],
+      "absolute_differences": {
+        "kinetic_energy_star": 4.925226892993351e-14,
+        "enstrophy_star": 1.4160894679093872e-13,
+        "enstrophy_lifted_star": 1.425526363618701e-13,
+        "divergence_l2_star": 2.7560419224581523e-16,
+        "divergence_lifted_l2_star": 2.682316174729138e-16,
+        "solenoidal_dissipation_star": 1.9336745746278972e-16,
+        "solenoidal_dissipation_lifted_star": 1.9336745746278972e-16,
+        "dilatational_dissipation_star": 6.733250186181645e-22,
+        "dilatational_dissipation_lifted_star": 7.043442915889031e-22,
+        "velocity_relative_l2_error": 6.163689350580093e-17,
+        "gradient_l2_error_star": 4.098284211995207e-16,
+        "density_relative_l2_error": 1.235990476633475e-17,
+        "temperature_l2_error_K": 6.312658729079601e-15
+      },
+      "passed": true
+    }
+  ],
+  "mpi_1_vs_6_absolute_differences": {
+    "kinetic_energy_star": 2.0579371540208058e-13,
+    "enstrophy_star": 6.096234628216735e-13,
+    "enstrophy_lifted_star": 6.109557304512236e-13,
+    "divergence_l2_star": 1.119764003743029e-15,
+    "divergence_lifted_l2_star": 1.1362438767648086e-15,
+    "solenoidal_dissipation_star": 5.850354922731782e-16,
+    "solenoidal_dissipation_lifted_star": 5.865533753146579e-16,
+    "dilatational_dissipation_star": 3.3240252915443417e-21,
+    "dilatational_dissipation_lifted_star": 3.321130159400406e-21,
+    "velocity_relative_l2_error": 2.6069641237413954e-16,
+    "gradient_l2_error_star": 1.5525775109992423e-15,
+    "density_relative_l2_error": 8.115253261054001e-17,
+    "temperature_l2_error_K": 8.670147932932082e-15,
+    "temperature_max_error_K": 0.0,
+    "T_min": 0.0,
+    "T_max": 0.0
+  },
+  "convergence_monotonic_in_mesh_for_each_degree": true,
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  },
+  "documentation": "docs/TGVInitialStateAudit.md",
+  "limitations": [
+    "Only the configured M=0.5, Re=1600, uniform-temperature nonreacting initial field was audited.",
+    "No time evolution, residual, chemistry-stage or flux/BR2 decay-rate validation.",
+    "Maximum temperature errors are extrema sampled on the audit quadrature grids."
+  ]
+}

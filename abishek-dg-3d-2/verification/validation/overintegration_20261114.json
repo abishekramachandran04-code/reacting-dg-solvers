@@ -1,0 +1,270 @@
+{
+  "completed_utc": "2026-11-14T06:26:38.617812+00:00",
+  "scope": "Independent matrix-based fluid/chemistry Gauss overintegration with retained GLL path",
+  "build": {
+    "binary_sha256": "c0874c5571533b1e7f01197b6b4ee00a1bf76307e095e2dd7b7a23de40082254",
+    "log": "build/overintegration_build_fix2.log",
+    "full_build_log": "build/packed_build_complete.log",
+    "configuration": "Release",
+    "compiler": "GNU C++ 15.2.0",
+    "deal_ii": "9.7.1",
+    "cantera": "3.2.0",
+    "final_core_optimization": "-O3",
+    "initial_build_log": "build/overintegration_build_final.log"
+  },
+  "runtime_options": {
+    "fluid_rule": [
+      "gll",
+      "gauss"
+    ],
+    "fluid_gauss_points": "0 => 2p+4 per direction",
+    "chemistry_gauss_points": "0 => p+1 per direction",
+    "range": "p+1..32",
+    "gradients": [
+      "conservative_chain_rule",
+      "nodal_primitive"
+    ]
+  },
+  "numerical_policy": {
+    "support": "GLL, conservative nodal interpolation",
+    "mass": "exact full",
+    "fluid": "Gauss volume and face weak/BR2 matrices; original GLL path retained",
+    "chemistry": "Local conservative-state EOS/rates, full-mass projection; selected rule shared by source, estimator and implicit stages",
+    "correction": "Latest species-only quadrature-aware Aswin; no fluid contraction/temperature averaging",
+    "implicit": "Assembled block preconditioning and Newton-GMRES/Jv retained; higher chemistry counts use projected cell solves",
+    "matrix_free_framework": false
+  },
+  "core_tests": {
+    "passed": true,
+    "categories": 14,
+    "mpi_ranks": [
+      1,
+      2,
+      4
+    ],
+    "log": "build/overintegration_ctest_fix2.log"
+  },
+  "cli_checks": [
+    {
+      "check": "fixed_dt_bypasses_adaptive_cap",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "lf_history_only",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "constant_properties_nonreacting",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "reject_reacting_constant_properties",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "nodal_primitive_parameter",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "nodal_primitive_executable_option",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "reject_unknown_gradient_option",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "independent_gauss_parameters",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "gauss_executable_options",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "automatic_fluid_gauss",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "check": "reject_underintegrated_fluid",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_underintegrated_chemistry",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_negative_gauss",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_noninteger_gauss",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_invalid_fluid_rule",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "max_steps_is_incomplete",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_initial_projection_l2",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_mass_lobatto",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_correction_aswin_nodal",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_chemistry_quadrature_gll",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "check": "reject_integrator_lserk4",
+      "exit_code": 1,
+      "passed": true
+    }
+  ],
+  "mpi_runs": {
+    "count": 48,
+    "max_scaled_error": 3.1813744347242157e-15,
+    "report": "build/overintegration_mpi_comparison.json"
+  },
+  "retained_gll_comparison": {
+    "cases": 16,
+    "fields": 80,
+    "max_scaled_error": 0.0,
+    "bitwise_equal": true,
+    "passed": true
+  },
+  "tgv": {
+    "folder": "results/tgv_overintegration_p2_gauss4/low_mach_lf_8_p2",
+    "cells_per_axis": 8,
+    "degree": 2,
+    "flux": "lf",
+    "gradients": "conservative_chain_rule",
+    "property_model": "cantera",
+    "reacting": false,
+    "fluid_gauss_points_per_direction": 4,
+    "chemistry_gauss_points_per_direction": 3,
+    "status": {
+      "completed": true,
+      "time": 0.0004729947285443403,
+      "steps": 5100,
+      "rejected_steps": 0,
+      "wall_seconds": 1110.278117265,
+      "mpi_ranks": 4,
+      "error": ""
+    },
+    "analysis": {
+      "completed": true,
+      "integrator": "ssprk3",
+      "flux": "lf",
+      "steps": 5100,
+      "end_time_star": 20.0,
+      "kinetic_energy_star_initial": 0.12471050823581162,
+      "kinetic_energy_star_final": 0.020119709552247737,
+      "max_mach": 0.10057029874312717,
+      "maximum_temperature_K": 352.0606636294477,
+      "minimum_temperature_K": 347.0266175368476,
+      "maximum_mean_heat_release_W_m3": 0.0,
+      "relative_mass_change": -3.3471069509782915e-13,
+      "relative_total_energy_change": 2.2883791658044745e-13,
+      "implicit_iterations": 0,
+      "diagnostic_records": 511,
+      "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+      "cells_per_axis": 8,
+      "degree": 2,
+      "rejected_steps": 0,
+      "wall_seconds": 1110.265737023,
+      "enstrophy_star_peak": 2.247120208340284,
+      "enstrophy_peak_time_star": 6.606160491295873
+    },
+    "timesteps": {
+      "dt_star": {
+        "min": 0.0038694516799166645,
+        "median": 0.003915744778567807,
+        "max": 0.003974391303966452
+      },
+      "dt_advection": {
+        "min": 9.41270001625993e-08,
+        "median": 9.526626971648318e-08,
+        "max": 9.676538825149319e-08
+      },
+      "dt_diffusion": {
+        "min": 3.275350319552145e-06,
+        "median": 3.2985849096558227e-06,
+        "max": 3.316902519722799e-06
+      },
+      "step_seconds": {
+        "min": 0.19134617,
+        "median": 0.19955286,
+        "max": 0.277739362
+      },
+      "dt_advection_star": {
+        "min": 0.003980044363381334,
+        "median": 0.0040282169744119065,
+        "max": 0.004091605356757038
+      },
+      "dt_diffusion_star": {
+        "min": 0.1384941574140652,
+        "median": 0.139476603462679,
+        "max": 0.14025114106157993
+      }
+    },
+    "old_gll_failure_time_star": 6.403342071252529,
+    "timing_note": "Validation run, with some concurrent verification work; not a controlled timing benchmark."
+  },
+  "workflow": {
+    "nine_cases_preflight": true,
+    "short_case_complete": true,
+    "six_plot_groups": true,
+    "controls": {
+      "--resume": "passed; no simulation restarted",
+      "--plot-only": "passed; no simulation restarted"
+    },
+    "output": "build/overintegration_sweep_check",
+    "full_nine_case_campaign_executed": false
+  },
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  },
+  "baseline_snapshot": "build/pre_overintegration_20261114",
+  "previous_validation": [
+    "verification/validation/packed_transport_20261113.json",
+    "verification/validation/tgv_failure_20261114.json"
+  ],
+  "limitations": [
+    "The long nonlinear regression is 8^3 p2 with four fluid Gauss points; automatic eight-point quadrature has not had a full TGV run.",
+    "p0..3, both gradient options, reacting projection and all integrators are covered by focused tests; no full p3/16^3/32^3 campaign was run.",
+    "Overintegration is not a proof of positivity or nonlinear stability; nonlinear chemistry still needs quadrature-convergence studies.",
+    "Thermodynamic validity limits and Aswin species semantics remain active."
+  ]
+}

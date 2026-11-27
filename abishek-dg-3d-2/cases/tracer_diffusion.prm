@@ -1,0 +1,23 @@
+# Generate cases/tracer.yaml and the initial CSV with reference_suite/prepare.py.
+subsection Mesh
+  set cells = 8,1,1
+  set upper = 0.0001,0.00001,0.00001
+  set degree = 2
+end
+subsection Physics
+  set mechanism = cases/tracer.yaml
+  set reacting = false
+end
+subsection Initial
+  set type = profile
+  set profile = verification/reference_suite/data/tracer_initial.csv
+  set composition = N2A:0.5,N2B:0.5
+end
+subsection Time
+  set integrator = imex_cd
+  set final time = 1e-8
+  set dt max = 1e-9
+end
+subsection Output
+  set directory = results/tracer_diffusion
+end

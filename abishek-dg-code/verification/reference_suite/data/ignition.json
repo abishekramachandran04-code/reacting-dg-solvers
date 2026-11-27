@@ -1,0 +1,34 @@
+{
+  "final_time_s": 0.0002,
+  "length_m": 0.001,
+  "temperature_K": 1100,
+  "pressure_Pa": 101325,
+  "X": "H2:2,O2:1,N2:3.76",
+  "reference": "Cantera IdealGasReactor: adiabatic, constant volume, no spatial gradients",
+  "ignition_delay_peak_dTdt_s": 8.1e-05,
+  "rho0": 0.23167421142315994,
+  "e0": 742467.7707520942,
+  "reference_relative_density_drift": 0.0,
+  "reference_relative_energy_drift": 3.935918093974752e-11,
+  "boundary": "periodic",
+  "diffusion": false,
+  "case": "ignition",
+  "cantera_version": "3.2.0",
+  "species": [
+    "H2",
+    "O2",
+    "H2O",
+    "H",
+    "O",
+    "OH",
+    "HO2",
+    "H2O2",
+    "N2"
+  ],
+  "mechanism_source": "https://github.com/Pele-Suite/PelePhysics/blob/6e8026fc6ed121c07e32c9d3fe1d1c919bafc64b/Mechanisms/LiDryer/mechanism.yaml",
+  "files": {
+    "LiDryer.yaml": "d0f5a97e56a52ef70af0bab90d98df01fc6034b5ac384747594fa2255ac62cb7",
+    "ignition_initial.csv": "20abf1509c118fbab81ff6d5b3234a4a1da4072aa64288c510422e65d9898ceb",
+    "ignition_reference.csv": "8bffb40ad7a7d0020009e3f55873c6315f1424038a738b73987fc16de4c5bbd0"
+  }
+}

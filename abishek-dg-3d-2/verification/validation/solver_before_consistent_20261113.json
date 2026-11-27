@@ -1,0 +1,52 @@
+{
+  "completed_utc": "2026-11-13T05:52:32.6045934Z",
+  "build": {
+    "log": "build/tgv-compile.log",
+    "compiler": "GNU C++ 15.2.0",
+    "cantera": "3.2.0",
+    "warnings": 0,
+    "binary_sha256": "754ae24df5003c5e6ac997cd6a82831110c38998c7b5ac002d2f16f0b0b8742c",
+    "deal_ii": "9.7.1",
+    "configuration": "Release"
+  },
+  "core_tests": {
+    "passed": true,
+    "mpi_ranks": [
+      1,
+      2,
+      4
+    ],
+    "registered_tests": 3,
+    "log": "build/tgv-ctest.log",
+    "categories_per_rank": 12
+  },
+  "mpi_comparison": {
+    "passed": true,
+    "max_scaled_difference": 1.618875172804124E-12,
+    "runs": 12,
+    "report": "build/tgv_baseline_mpi/comparison.json"
+  },
+  "parent_1d_regression": {
+    "passed": true,
+    "max_scaled_difference": 1.4661467368754162E-11,
+    "runs": 24,
+    "report": "build/tgv_parent_regression/comparison.json",
+    "parent_binary_sha256": "617f672d7dc09fc491bc4dcf779f2a3211e5c5b3aaa1fab42b0181c90c6724ed"
+  },
+  "cli": {
+    "passed": true,
+    "checks": 8,
+    "report": "build/tgv_cli/checks.json"
+  },
+  "tgv_setup": {
+    "passed": true,
+    "large_grid_simulations_executed": 0,
+    "report": "verification/tgv/validation_report.json",
+    "prepared_cases": 8
+  },
+  "parent_source_integrity": {
+    "changed_files": [],
+    "files_checked": 45
+  },
+  "historical_initial_solver_report": "verification/validation/solver_20261112.json"
+}

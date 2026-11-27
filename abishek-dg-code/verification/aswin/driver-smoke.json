@@ -1,0 +1,89 @@
+{
+  "directory": "/mnt/e/DGFEM Combustion/abishek-dg-code/verification/aswin/driver_4_9aelx7",
+  "results": [
+    {
+      "case": 0,
+      "flux": "lf",
+      "viscous": "sipg",
+      "scaled_error": 4.308486510329905e-16,
+      "temperature_error_K": 2.2737367544323206e-13
+    },
+    {
+      "case": 0,
+      "flux": "lf",
+      "viscous": "br2",
+      "scaled_error": 4.308486510329905e-16,
+      "temperature_error_K": 2.2737367544323206e-13
+    },
+    {
+      "case": 0,
+      "flux": "hllc",
+      "viscous": "sipg",
+      "scaled_error": 4.308486510329905e-16,
+      "temperature_error_K": 2.2737367544323206e-13
+    },
+    {
+      "case": 0,
+      "flux": "hllc",
+      "viscous": "br2",
+      "scaled_error": 4.308486510329905e-16,
+      "temperature_error_K": 2.2737367544323206e-13
+    },
+    {
+      "case": 1,
+      "flux": "lf",
+      "viscous": "sipg",
+      "scaled_error": 5.744649485661679e-16,
+      "temperature_error_K": 5.684341886080802e-14
+    },
+    {
+      "case": 1,
+      "flux": "lf",
+      "viscous": "br2",
+      "scaled_error": 5.744649485661679e-16,
+      "temperature_error_K": 5.684341886080802e-14
+    },
+    {
+      "case": 1,
+      "flux": "hllc",
+      "viscous": "sipg",
+      "scaled_error": 7.180811857077093e-16,
+      "temperature_error_K": 1.1368683772161603e-13
+    },
+    {
+      "case": 1,
+      "flux": "hllc",
+      "viscous": "br2",
+      "scaled_error": 7.180811857077093e-16,
+      "temperature_error_K": 1.1368683772161603e-13
+    },
+    {
+      "case": 2,
+      "flux": "lf",
+      "viscous": "sipg",
+      "scaled_error": 1.3203245767259224e-14,
+      "temperature_error_K": 2.8421709430404007e-13
+    },
+    {
+      "case": 2,
+      "flux": "lf",
+      "viscous": "br2",
+      "scaled_error": 1.3203245767259224e-14,
+      "temperature_error_K": 2.8421709430404007e-13
+    },
+    {
+      "case": 2,
+      "flux": "hllc",
+      "viscous": "sipg",
+      "scaled_error": 1.3203245767259224e-14,
+      "temperature_error_K": 2.8421709430404007e-13
+    },
+    {
+      "case": 2,
+      "flux": "hllc",
+      "viscous": "br2",
+      "scaled_error": 1.3203245767259224e-14,
+      "temperature_error_K": 2.8421709430404007e-13
+    }
+  ]
+}

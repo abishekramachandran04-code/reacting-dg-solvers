@@ -1,0 +1,215 @@
+{
+  "completed_utc": "2026-11-16T05:33:53.761119+00:00",
+  "scope": "8^3 Q1 compressible/reacting TGV inputs and bounded adaptive startup checks",
+  "solver_binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e",
+  "solver_core_sources_changed": [],
+  "settings": {
+    "cells": [
+      8,
+      8,
+      8
+    ],
+    "degree": 1,
+    "ranks": 6,
+    "binding": "core",
+    "property_model": "cantera",
+    "integrator": "ssprk3",
+    "flux": "hllc",
+    "mass": "exact_full",
+    "fluid_gauss_points": 3,
+    "chemistry_gauss_points": 2,
+    "chemistry_projection": "full_mass",
+    "correction": "quadrature_aware_aswin",
+    "reference_mach": 0.5,
+    "reference_reynolds": 1600.0,
+    "cfl": 0.15,
+    "diffusion_cfl": 0.5,
+    "chemistry_cfl": 0.5
+  },
+  "runs": [
+    {
+      "family": "compressible",
+      "parameter_file": "cases/tgv/compressible_hllc_8_p1.prm",
+      "parameter_sha256": "d6d1a26647aad4e0095815030b365e67e5065f9ddf65e77bd4bac566287762c6",
+      "folder": "results/tgv_compressible_reacting_startup_20261116_final/compressible_hllc_8_p1/test",
+      "binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e",
+      "ranks": 6,
+      "pilot_status": {
+        "completed": true,
+        "time": 3e-13,
+        "steps": 3,
+        "rejected_steps": 0,
+        "wall_seconds": 0.20094573,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "status": {
+        "completed": true,
+        "time": 9.459894570877349e-09,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 0.450977892,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "analysis": {
+        "completed": true,
+        "integrator": "ssprk3",
+        "flux": "hllc",
+        "steps": 10,
+        "end_time_star": 0.009999999999990001,
+        "kinetic_energy_star_initial": 0.09185290755718661,
+        "kinetic_energy_star_final": 0.0918477489454547,
+        "max_mach": 0.45173745885270444,
+        "maximum_temperature_K": 354.47048113377707,
+        "minimum_temperature_K": 350.14228219533356,
+        "maximum_mean_heat_release_W_m3": 0.0,
+        "relative_mass_change": -7.4220234600697935e-16,
+        "relative_total_energy_change": 2.2148847385883969e-16,
+        "implicit_iterations": 0,
+        "diagnostic_records": 11,
+        "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+        "enstrophy_lifted_star_peak": 0.284018979870399,
+        "enstrophy_lifted_peak_time_star": 0.0,
+        "enstrophy_lifting_identity_max_absolute_error": 1.6973591586075254e-15,
+        "enstrophy_lifting_cross_min_star": 7.073284899063884e-16,
+        "enstrophy_lifting_cross_max_star": 0.0001274717185101425,
+        "gradient_diagnostics": {
+          "schema_version": 2,
+          "raw_gradient": "conservative_chain_rule",
+          "lifted_gradient": "raw_plus_central_velocity_trace_lifting",
+          "lifting_mass": "exact_full",
+          "lifting_quadrature": "selected_fluid_faces",
+          "lifting_br2_penalty_scaled": false,
+          "periodic_faces_exchanged": true,
+          "enstrophy_weighting": "unweighted_and_density_weighted",
+          "exact_discrete_energy_budget": false
+        }
+      },
+      "dt_star": [
+        0.000999999999989999,
+        0.001
+      ],
+      "dt_advection_star": [
+        0.005605228070525559,
+        0.005609986881410335
+      ],
+      "dt_diffusion_star": [
+        0.27162406702341985,
+        0.2716429227878721
+      ],
+      "dt_chemistry_star": null,
+      "note": "Bounded startup check; no late-time stability, DNS or chemistry-quadrature convergence claim."
+    },
+    {
+      "family": "reacting",
+      "parameter_file": "cases/tgv/reacting_hllc_8_p1.prm",
+      "parameter_sha256": "9d9a2765920fa7260020beeacf02aa80264ca9fa5f70ae2993cc65414b42fdd0",
+      "folder": "results/tgv_compressible_reacting_startup_20261116_final/reacting_hllc_8_p1/test",
+      "binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e",
+      "ranks": 6,
+      "pilot_status": {
+        "completed": true,
+        "time": 3e-13,
+        "steps": 3,
+        "rejected_steps": 0,
+        "wall_seconds": 0.40850244,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "status": {
+        "completed": true,
+        "time": 6.307828630134005e-09,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 1.113933935,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "analysis": {
+        "completed": true,
+        "integrator": "ssprk3",
+        "flux": "hllc",
+        "steps": 10,
+        "end_time_star": 0.006667619819644862,
+        "kinetic_energy_star_initial": 0.0675122608233435,
+        "kinetic_energy_star_final": 0.06751532877440078,
+        "max_mach": 0.4517361325991933,
+        "maximum_temperature_K": 1207.4616885095882,
+        "minimum_temperature_K": 350.14709458122894,
+        "maximum_mean_heat_release_W_m3": 962587.826070043,
+        "relative_mass_change": -8.179059850362286e-16,
+        "relative_total_energy_change": 1.745433986835597e-16,
+        "implicit_iterations": 0,
+        "diagnostic_records": 11,
+        "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+        "enstrophy_lifted_star_peak": 0.30197895641454375,
+        "enstrophy_lifted_peak_time_star": 0.0,
+        "enstrophy_lifting_identity_max_absolute_error": 7.075774428183523e-16,
+        "enstrophy_lifting_cross_min_star": -7.728470009056485e-05,
+        "enstrophy_lifting_cross_max_star": 7.812513461986211e-16,
+        "gradient_diagnostics": {
+          "schema_version": 2,
+          "raw_gradient": "conservative_chain_rule",
+          "lifted_gradient": "raw_plus_central_velocity_trace_lifting",
+          "lifting_mass": "exact_full",
+          "lifting_quadrature": "selected_fluid_faces",
+          "lifting_br2_penalty_scaled": false,
+          "periodic_faces_exchanged": true,
+          "enstrophy_weighting": "unweighted_and_density_weighted",
+          "exact_discrete_energy_budget": false
+        }
+      },
+      "dt_star": [
+        0.0006667619819584858,
+        0.000666761981965153
+      ],
+      "dt_advection_star": [
+        0.0026507288196421313,
+        0.002667048499123252
+      ],
+      "dt_diffusion_star": [
+        0.005348777206017037,
+        0.005350405941081146
+      ],
+      "dt_chemistry_star": [
+        0.00467861791658921,
+        0.004678624363890826
+      ],
+      "note": "Bounded startup check; no late-time stability, DNS or chemistry-quadrature convergence claim."
+    }
+  ],
+  "cli_guards": [
+    {
+      "check": "invalid_ranks",
+      "passed": true,
+      "solver_steps": 0
+    },
+    {
+      "check": "nonempty_output",
+      "passed": true,
+      "solver_steps": 0
+    }
+  ],
+  "initial_attempt": {
+    "folder": "results/tgv_compressible_reacting_startup_20261116",
+    "maximum_accepted_steps": 11,
+    "maximum_rejections": 0,
+    "note": "A roundoff-sized final step in the reacting test prompted a test-horizon margin; solver unchanged."
+  },
+  "authorization": {
+    "maximum_steps_per_invocation": 15,
+    "retries_per_step": 0,
+    "production_runs_launched": 0
+  },
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  },
+  "documentation": "docs/CompressibleReactingTGVStartup.md",
+  "limitations": [
+    "Only startup smoke checks; no long-time or DNS-accuracy claim.",
+    "8^3 Q1 underresolves the flame and does not establish chemistry-quadrature convergence.",
+    "p+1 chemistry points give local point ODE coordinates, not exact integration of nonlinear reaction rates."
+  ]
+}

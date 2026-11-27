@@ -1,0 +1,58 @@
+subsection Mesh
+  set cells = 32,32,32
+  set lower = 0,0,0
+  set upper = 0.0055758068361739122,0.0055758068361739122,0.0055758068361739122
+  set periodic = true,true,true
+  set degree = 3
+end
+subsection Physics
+  set mechanism = cases/tgv/air.yaml
+  set reacting = false
+  set diffusion = true
+  set br2 eta = 2
+  set property model = cantera
+end
+subsection Numerics
+  set initial projection = nodal
+  set mass = exact
+  set fluid quadrature = gauss
+  set chemistry quadrature = gauss
+  set correction = aswin
+  set flux = lf
+  set viscous method = br2
+  set chemistry estimator = cantera_bound
+  set viscous gradients = conservative_chain_rule
+  set fluid gauss points = 6
+  set chemistry gauss points = 4
+end
+subsection Initial
+  set type = taylor_green
+  set temperature = 350
+  set pressure = 101325
+  set composition = O2:0.233,N2:0.767
+  set composition basis = mass
+end
+subsection Taylor Green
+  set length scale = 0.00088741721970265997
+  set velocity scale = 37.523345024741438
+  set reference density = 1.0045577074976244
+  set thermodynamics = uniform_temperature
+end
+subsection Time
+  set integrator = ssprk3
+  set final time = 0.00047299472854434033
+  set dt = 0
+  set dt max = 2.3649736427217016e-07
+  set cfl = 0.8
+  set diffusion cfl = 0.5
+  set chemistry cfl = 0.5
+  set max steps = 100000000
+  set max retries = 14
+end
+subsection Output
+  set directory = __OUTPUT_DIRECTORY__
+  set every steps = 100
+  set history every steps = 20
+  set snapshots = false
+  set csv snapshots = false
+end

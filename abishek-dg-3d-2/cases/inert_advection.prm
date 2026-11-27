@@ -1,0 +1,23 @@
+subsection Mesh
+  set cells = 16,2,2
+  set upper = 0.002,0.0002,0.0002
+  set degree = 2
+end
+subsection Physics
+  set reacting = false
+  set diffusion = false
+end
+subsection Initial
+  set type = density_wave
+  set temperature = 900
+  set velocity = 100,0,0
+  set amplitude = 0.01
+end
+subsection Time
+  set integrator = ssprk3
+  set final time = 2e-6
+  set dt max = 1e-7
+end
+subsection Output
+  set directory = results/inert_advection
+end

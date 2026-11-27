@@ -1,0 +1,854 @@
+{
+  "case": "8^3 cells, Q1, constant properties, LF, SSPRK3; component probes use a fixed state after 20 warmup steps",
+  "production_binary_unchanged": true,
+  "binary_sha256": "ce069b452991b96b2a8be286e2528cdc600c0f6d762b782b3f072c6cb228286f",
+  "flexi_commit": "8983bcb13f3fe8337bbef1cde672bc18221f0a1b",
+  "flexi_dirty": "",
+  "native": {
+    "one_rank": {
+      "advection": {
+        "seconds": 0.002700218583333333,
+        "new_calls_all_ranks": 101407.0666666667,
+        "new_bytes_all_ranks": 4769619.733333333
+      },
+      "diagnostics": {
+        "seconds": 0.002362578866666666,
+        "new_calls_all_ranks": 14342.0,
+        "new_bytes_all_ranks": 246040.0
+      },
+      "diffusion": {
+        "seconds": 0.022036886516666666,
+        "new_calls_all_ranks": 472104.0,
+        "new_bytes_all_ranks": 48942168.0
+      },
+      "halo": {
+        "seconds": 7.503333333333332e-08,
+        "new_calls_all_ranks": 1.0,
+        "new_bytes_all_ranks": 24.0
+      },
+      "limits": {
+        "seconds": 0.0002560578166666667,
+        "new_calls_all_ranks": 8196.0,
+        "new_bytes_all_ranks": 131216.0
+      },
+      "positivity": {
+        "seconds": 0.00010404771666666665,
+        "new_calls_all_ranks": 4106.0,
+        "new_bytes_all_ranks": 66160.0
+      },
+      "step": {
+        "seconds": 0.07516126601666667,
+        "new_calls_all_ranks": 1736957.0,
+        "new_bytes_all_ranks": 161399992.0
+      },
+      "residual_l2": 40948666.917004384
+    },
+    "four_ranks": {
+      "advection": {
+        "seconds": 0.0009721757833333331,
+        "new_calls_all_ranks": 112044.0,
+        "new_bytes_all_ranks": 5345536.0
+      },
+      "diagnostics": {
+        "seconds": 0.0006878811333333333,
+        "new_calls_all_ranks": 14360.0,
+        "new_bytes_all_ranks": 246880.0
+      },
+      "diffusion": {
+        "seconds": 0.0063065641166666665,
+        "new_calls_all_ranks": 475600.0,
+        "new_bytes_all_ranks": 49243424.0
+      },
+      "halo": {
+        "seconds": 1.44909e-05,
+        "new_calls_all_ranks": 20.0,
+        "new_bytes_all_ranks": 352.0
+      },
+      "limits": {
+        "seconds": 6.229946666666666e-05,
+        "new_calls_all_ranks": 8208.0,
+        "new_bytes_all_ranks": 131648.0
+      },
+      "positivity": {
+        "seconds": 3.0641916666666666e-05,
+        "new_calls_all_ranks": 4136.0,
+        "new_bytes_all_ranks": 68032.0
+      },
+      "step": {
+        "seconds": 0.02192287825,
+        "new_calls_all_ranks": 1779476.0,
+        "new_bytes_all_ranks": 164039008.0
+      },
+      "residual_l2": 40948666.917004384
+    },
+    "isolated_o3_native": {
+      "advection": {
+        "seconds": 0.0009339309666666667,
+        "new_calls_all_ranks": 112044.0,
+        "new_bytes_all_ranks": 5345536.0
+      },
+      "diagnostics": {
+        "seconds": 0.0007217452666666666,
+        "new_calls_all_ranks": 14360.0,
+        "new_bytes_all_ranks": 246880.0
+      },
+      "diffusion": {
+        "seconds": 0.006086781283333334,
+        "new_calls_all_ranks": 475600.0,
+        "new_bytes_all_ranks": 49243424.0
+      },
+      "halo": {
+        "seconds": 1.9763616666666665e-05,
+        "new_calls_all_ranks": 20.0,
+        "new_bytes_all_ranks": 352.0
+      },
+      "limits": {
+        "seconds": 5.9302483333333333e-05,
+        "new_calls_all_ranks": 8208.0,
+        "new_bytes_all_ranks": 131648.0
+      },
+      "positivity": {
+        "seconds": 3.1863683333333335e-05,
+        "new_calls_all_ranks": 4136.0,
+        "new_bytes_all_ranks": 68032.0
+      },
+      "step": {
+        "seconds": 0.021578056033333334,
+        "new_calls_all_ranks": 1779476.0,
+        "new_bytes_all_ranks": 164039008.0
+      },
+      "residual_l2": 40948666.917004295
+    }
+  },
+  "estimates": {
+    "diffusion_fraction_of_step": 0.8630113315526897,
+    "advection_fraction_of_step": 0.13303578648483347,
+    "positivity_fraction_of_step": 0.005590856513864308,
+    "one_to_four_rank_step_speedup": 3.428439694804521,
+    "compiler_experiment_step_speedup": 1.0159802262137976,
+    "optimized_residual_relative_difference": 2.183391399390311e-15,
+    "extrapolated_allocations_to_t20": 5228100488.0,
+    "extrapolated_requested_bytes_to_t20": 481946605504.0,
+    "nominal_stage_instruction_ratio": 19.93775434025862
+  },
+  "instruction_profiles": {
+    "ours": {
+      "positivity": {
+        "path": "build/flexi_gap_profile/ours.cg.1",
+        "instructions": 2578153,
+        "top_self": [
+          {
+            "function": "reactive::Physics::primitive(std::vector<double, std::allocator<double> > const&, double, bool) const",
+            "instructions": 1429504,
+            "fraction": 0.5544682569265672
+          },
+          {
+            "function": "std::_Function_handler<void (), reactive::DGOperator::enforce_positivity(reactive::ParallelVector&) const::{lambda()#1}>::_M_invoke(std::_Any_data const&)",
+            "instructions": 373600,
+            "fraction": 0.14490994134172797
+          },
+          {
+            "function": "reactive::positivity::repair(std::vector<std::vector<double, std::allocator<double> >, std::allocator<std::vector<double, std::allocator<double> > > >&, reactive::Physics const&, std::vector<double, std::allocator<double> > const&, std::vector<std::vector<double, std::allocator<double> >, std::allocator<std::vector<double, std::allocator<double> > > > const&, std::function<std::vector<std::vector<double, std::allocator<double> >, std::allocator<std::vector<double, std::allocator<double> > > > (std::vector<std::vector<double, std::allocator<double> >, std::allocator<std::vector<double, std::allocator<double> > > > const&)> const&, bool)",
+            "instructions": 265216,
+            "fraction": 0.10287054336961383
+          },
+          {
+            "function": "free",
+            "instructions": 135498,
+            "fraction": 0.05255622920749855
+          },
+          {
+            "function": "malloc",
+            "instructions": 123180,
+            "fraction": 0.04777839018863504
+          },
+          {
+            "function": "reactive::Physics::admissible(std::vector<double, std::allocator<double> > const&) const",
+            "instructions": 98304,
+            "fraction": 0.038129622252829835
+          },
+          {
+            "function": "operator new(unsigned long)",
+            "instructions": 86226,
+            "fraction": 0.03344487313204453
+          },
+          {
+            "function": "__memset_avx2_unaligned_erms",
+            "instructions": 45068,
+            "fraction": 0.017480731360784253
+          },
+          {
+            "function": "operator delete(void*, unsigned long)",
+            "instructions": 16424,
+            "fraction": 0.006370452025151339
+          },
+          {
+            "function": "std::_Function_handler<std::vector<std::vector<double, std::allocator<double> >, std::allocator<std::vector<double, std::allocator<double> > > > (std::vector<std::vector<double, std::allocator<double> >, std::allocator<std::vector<double, std::allocator<double> > > > const&), reactive::DGOperator::enforce_positivity(reactive::ParallelVector&) const::{lambda()#1}::operator()() const::{lambda(std::vector<std::vector<double, std::allocator<double> >, std::allocator<std::vector<double, std::allocator<double> > > > const&)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)",
+            "instructions": 4608,
+            "fraction": 0.0017873260431013986
+          },
+          {
+            "function": "__memcpy_avx_unaligned_erms",
+            "instructions": 96,
+            "fraction": 3.7235959231279136e-05
+          },
+          {
+            "function": "reactive::parallel::collective(std::function<void ()> const&)",
+            "instructions": 44,
+            "fraction": 1.706648131433627e-05
+          },
+          {
+            "function": "reactive::parallel::size()",
+            "instructions": 39,
+            "fraction": 1.512710843770715e-05
+          },
+          {
+            "function": "reactive::DGOperator::enforce_positivity(reactive::ParallelVector&) const",
+            "instructions": 38,
+            "fraction": 1.4739233862381325e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_initialized_bottom",
+            "instructions": 35,
+            "fraction": 1.3575610136403851e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_finalized_top",
+            "instructions": 35,
+            "fraction": 1.3575610136403851e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_finalized_bottom",
+            "instructions": 35,
+            "fraction": 1.3575610136403851e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_initialized_top",
+            "instructions": 35,
+            "fraction": 1.3575610136403851e-05
+          },
+          {
+            "function": "std::chrono::_V2::steady_clock::now()",
+            "instructions": 32,
+            "fraction": 1.2411986410426378e-05
+          },
+          {
+            "function": "main",
+            "instructions": 30,
+            "fraction": 1.163623725977473e-05
+          }
+        ],
+        "selected_calls": {
+          "operator new(unsigned long)": 4106,
+          "malloc": 4106
+        },
+        "heap_self_instructions": 361328,
+        "heap_instruction_fraction": 0.14014994455332946,
+        "empty_matrix_and_observer_self_instructions": 0,
+        "empty_matrix_and_observer_instruction_fraction": 0.0
+      },
+      "advection": {
+        "path": "build/flexi_gap_profile/ours.cg.2",
+        "instructions": 47617383,
+        "top_self": [
+          {
+            "function": "reactive::DGOperator::apply_explicit(reactive::ParallelVector const&, reactive::ParallelVector&, double) const::{lambda()#1}::operator()() const",
+            "instructions": 15576137,
+            "fraction": 0.3271103117951694
+          },
+          {
+            "function": "reactive::Physics::primitive(std::vector<double, std::allocator<double> > const&, double, bool) const",
+            "instructions": 5718016,
+            "fraction": 0.12008253372513143
+          },
+          {
+            "function": "free",
+            "instructions": 3409494,
+            "fraction": 0.07160187698681383
+          },
+          {
+            "function": "malloc",
+            "instructions": 2959318,
+            "fraction": 0.062147850502410014
+          },
+          {
+            "function": "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const",
+            "instructions": 2678784,
+            "fraction": 0.05625643055604295
+          },
+          {
+            "function": "operator new(unsigned long)",
+            "instructions": 2129589,
+            "fraction": 0.04472293237954719
+          },
+          {
+            "function": "reactive::Physics::numerical_flux(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&, std::array<double, 3ul> const&, reactive::FluxType) const",
+            "instructions": 2097660,
+            "fraction": 0.04405239993974469
+          },
+          {
+            "function": "std::vector<double, std::allocator<double> >::_M_default_append(unsigned long)",
+            "instructions": 2015314,
+            "fraction": 0.042323073487679906
+          },
+          {
+            "function": "_int_free_merge_chunk",
+            "instructions": 1652472,
+            "fraction": 0.03470312511714472
+          },
+          {
+            "function": "_int_malloc",
+            "instructions": 1492480,
+            "fraction": 0.03134317566339166
+          },
+          {
+            "function": "reactive::(anonymous namespace)::flux_from_primitive(std::vector<double, std::allocator<double> > const&, reactive::Primitive const&, std::array<double, 3ul> const&)",
+            "instructions": 1290240,
+            "fraction": 0.027095987194424357
+          },
+          {
+            "function": "__memset_avx2_unaligned_erms",
+            "instructions": 1187890,
+            "fraction": 0.024946562056969827
+          },
+          {
+            "function": "std::vector<double, std::allocator<double> >::operator=(std::vector<double, std::allocator<double> > const&) [clone .isra.0]",
+            "instructions": 933984,
+            "fraction": 0.01961434965882102
+          },
+          {
+            "function": "_int_free_chunk",
+            "instructions": 609609,
+            "fraction": 0.012802236527782302
+          },
+          {
+            "function": "_int_free_maybe_trim",
+            "instructions": 504562,
+            "fraction": 0.01059617241039895
+          },
+          {
+            "function": "__memcpy_avx_unaligned_erms",
+            "instructions": 417792,
+            "fraction": 0.008773938710575505
+          },
+          {
+            "function": "std::_Rb_tree_iterator<std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> > > std::_Rb_tree<std::vector<double, std::allocator<double> >, std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> >, std::_Select1st<std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> > >, std::less<std::vector<double, std::allocator<double> > >, std::allocator<std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> > > >::_M_emplace_hint_unique<std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul> >(std::_Rb_tree_const_iterator<std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> > >, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>&&)",
+            "instructions": 411352,
+            "fraction": 0.008638693982825558
+          },
+          {
+            "function": "operator delete(void*, unsigned long)",
+            "instructions": 405628,
+            "fraction": 0.008518485780707435
+          },
+          {
+            "function": "__libc_malloc2",
+            "instructions": 394022,
+            "fraction": 0.008274751260479813
+          },
+          {
+            "function": "std::_Rb_tree<std::vector<double, std::allocator<double> >, std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> >, std::_Select1st<std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> > >, std::less<std::vector<double, std::allocator<double> > >, std::allocator<std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> > > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<std::vector<double, std::allocator<double> > const, std::array<std::vector<double, std::allocator<double> >, 3ul> > >, std::vector<double, std::allocator<double> > const&)",
+            "instructions": 327752,
+            "fraction": 0.0068830326101709536
+          }
+        ],
+        "selected_calls": {
+          "operator new(unsigned long)": 101409,
+          "malloc": 101409,
+          "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const": 24576,
+          "_int_malloc": 10370,
+          "__libc_malloc2": 10369
+        },
+        "heap_self_instructions": 13557174,
+        "heap_instruction_fraction": 0.2847106066286759,
+        "empty_matrix_and_observer_self_instructions": 0,
+        "empty_matrix_and_observer_instruction_fraction": 0.0
+      },
+      "diffusion": {
+        "path": "build/flexi_gap_profile/ours.cg.3",
+        "instructions": 318041939,
+        "top_self": [
+          {
+            "function": "reactive::DGOperator::apply_diffusion(reactive::ParallelVector const&, reactive::ParallelVector&, bool, double) const::{lambda()#1}::operator()() const",
+            "instructions": 36016365,
+            "fraction": 0.11324407439233981
+          },
+          {
+            "function": "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const",
+            "instructions": 34234370,
+            "fraction": 0.1076410554772778
+          },
+          {
+            "function": "reactive::DGOperator::apply_diffusion(reactive::ParallelVector const&, reactive::ParallelVector&, bool, double) const::{lambda()#1}::operator()() const::{lambda(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&)#1}::operator()(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&) const",
+            "instructions": 30595741,
+            "fraction": 0.09620033476151081
+          },
+          {
+            "function": "reactive::Transport::evaluate(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&, bool, reactive::Primitive const*, bool) const",
+            "instructions": 19742720,
+            "fraction": 0.062075838369228406
+          },
+          {
+            "function": "reactive::Transport::add_tensor_product(reactive::TransportPoint const&, unsigned int, unsigned int, std::vector<double, std::allocator<double> > const&, double, std::vector<double, std::allocator<double> >&) const",
+            "instructions": 19529728,
+            "fraction": 0.06140614052790063
+          },
+          {
+            "function": "_int_free_merge_chunk",
+            "instructions": 18914840,
+            "fraction": 0.059472785442928645
+          },
+          {
+            "function": "free",
+            "instructions": 16062518,
+            "fraction": 0.050504402188291275
+          },
+          {
+            "function": "_int_malloc",
+            "instructions": 15190285,
+            "fraction": 0.04776189281124965
+          },
+          {
+            "function": "malloc",
+            "instructions": 13382808,
+            "fraction": 0.04207875238743278
+          },
+          {
+            "function": "dealii::FullMatrix<double>::FullMatrix(unsigned long)",
+            "instructions": 10838016,
+            "fraction": 0.03407731707987103
+          },
+          {
+            "function": "std::vector<double, std::allocator<double> >::_M_fill_assign(unsigned long, double const&)",
+            "instructions": 10194944,
+            "fraction": 0.032055344751246787
+          },
+          {
+            "function": "operator new(unsigned long)",
+            "instructions": 9914184,
+            "fraction": 0.031172568093291622
+          },
+          {
+            "function": "dealii::EnableObserverPointer::~EnableObserverPointer()",
+            "instructions": 9326592,
+            "fraction": 0.02932503816737201
+          },
+          {
+            "function": "0x0000000009bca300",
+            "instructions": 8257536,
+            "fraction": 0.025963670156092213
+          },
+          {
+            "function": "reactive::TransportPoint::~TransportPoint()",
+            "instructions": 7651328,
+            "fraction": 0.024057607069236236
+          },
+          {
+            "function": "void std::vector<double, std::allocator<double> >::_M_range_insert<__gnu_cxx::__normal_iterator<double const*, std::vector<double, std::allocator<double> > > >(__gnu_cxx::__normal_iterator<double*, std::vector<double, std::allocator<double> > >, __gnu_cxx::__normal_iterator<double const*, std::vector<double, std::allocator<double> > >, __gnu_cxx::__normal_iterator<double const*, std::vector<double, std::allocator<double> > >, std::forward_iterator_tag) [clone .isra.0]",
+            "instructions": 7454720,
+            "fraction": 0.023439424446472137
+          },
+          {
+            "function": "_int_free_chunk",
+            "instructions": 7203890,
+            "fraction": 0.022650754874186576
+          },
+          {
+            "function": "_int_free_maybe_trim",
+            "instructions": 5963850,
+            "fraction": 0.018751772230894366
+          },
+          {
+            "function": "dealii::TableBase<2, double>::TableBase(dealii::TableBase<2, double>&&)",
+            "instructions": 5750784,
+            "fraction": 0.018081841715849933
+          },
+          {
+            "function": "reactive::Physics::primitive(std::vector<double, std::allocator<double> > const&, double, bool) const",
+            "instructions": 5718016,
+            "fraction": 0.017978811278722584
+          }
+        ],
+        "selected_calls": {
+          "operator new(unsigned long)": 472104,
+          "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const": 28672,
+          "dealii::FullMatrix<double>::FullMatrix(unsigned long)": 258048,
+          "dealii::EnableObserverPointer::~EnableObserverPointer()": 405504,
+          "reactive::Transport::evaluate(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&, bool, reactive::Primitive const*, bool) const": 16384,
+          "malloc": 472104,
+          "_int_malloc": 75011,
+          "__libc_malloc2": 75011
+        },
+        "heap_self_instructions": 91371209,
+        "heap_instruction_fraction": 0.2872929566688373,
+        "empty_matrix_and_observer_self_instructions": 23261184,
+        "empty_matrix_and_observer_instruction_fraction": 0.07313873155577762
+      },
+      "limits": {
+        "path": "build/flexi_gap_profile/ours.cg.4",
+        "instructions": 5045313,
+        "top_self": [
+          {
+            "function": "reactive::Physics::primitive(std::vector<double, std::allocator<double> > const&, double, bool) const",
+            "instructions": 2859008,
+            "fraction": 0.5666661315165183
+          },
+          {
+            "function": "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const",
+            "instructions": 876552,
+            "fraction": 0.17373590102338546
+          },
+          {
+            "function": "free",
+            "instructions": 270468,
+            "fraction": 0.053607774185664994
+          },
+          {
+            "function": "malloc",
+            "instructions": 245880,
+            "fraction": 0.048734340168786354
+          },
+          {
+            "function": "std::_Function_handler<void (), reactive::DGOperator::explicit_advection_timestep(reactive::ParallelVector const&, double) const::{lambda()#1}>::_M_invoke(std::_Any_data const&)",
+            "instructions": 205863,
+            "fraction": 0.04080282036020362
+          },
+          {
+            "function": "reactive::Transport::max_diffusivity(std::vector<double, std::allocator<double> > const&) const",
+            "instructions": 204800,
+            "fraction": 0.04059212976479358
+          },
+          {
+            "function": "operator new(unsigned long)",
+            "instructions": 172116,
+            "fraction": 0.03411403811815045
+          },
+          {
+            "function": "__memset_avx2_unaligned_erms",
+            "instructions": 90136,
+            "fraction": 0.017865293986715988
+          },
+          {
+            "function": "std::_Function_handler<void (), reactive::DGOperator::explicit_diffusion_timestep(reactive::ParallelVector const&, double) const::{lambda()#1}>::_M_invoke(std::_Any_data const&)",
+            "instructions": 86054,
+            "fraction": 0.017056226244040757
+          },
+          {
+            "function": "operator delete(void*, unsigned long)",
+            "instructions": 32784,
+            "fraction": 0.006497912022504848
+          },
+          {
+            "function": "std::vector<double, std::allocator<double> >::_M_default_append(unsigned long)",
+            "instructions": 164,
+            "fraction": 3.250541641321361e-05
+          },
+          {
+            "function": "reactive::parallel::size()",
+            "instructions": 156,
+            "fraction": 3.091978634427636e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_initialized_bottom",
+            "instructions": 140,
+            "fraction": 2.7748526206401863e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_finalized_top",
+            "instructions": 140,
+            "fraction": 2.7748526206401863e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_finalized_bottom",
+            "instructions": 140,
+            "fraction": 2.7748526206401863e-05
+          },
+          {
+            "function": "ompi_hook_base_mpi_initialized_top",
+            "instructions": 140,
+            "fraction": 2.7748526206401863e-05
+          },
+          {
+            "function": "PMPI_Comm_size",
+            "instructions": 108,
+            "fraction": 2.1406005930652865e-05
+          },
+          {
+            "function": "PMPI_Initialized",
+            "instructions": 88,
+            "fraction": 1.744193075830974e-05
+          },
+          {
+            "function": "PMPI_Finalized",
+            "instructions": 88,
+            "fraction": 1.744193075830974e-05
+          },
+          {
+            "function": "reactive::parallel::collective(std::function<void ()> const&)",
+            "instructions": 88,
+            "fraction": 1.744193075830974e-05
+          }
+        ],
+        "selected_calls": {
+          "operator new(unsigned long)": 8196,
+          "malloc": 8196,
+          "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const": 8192
+        },
+        "heap_self_instructions": 721248,
+        "heap_instruction_fraction": 0.14295406449510664,
+        "empty_matrix_and_observer_self_instructions": 0,
+        "empty_matrix_and_observer_instruction_fraction": 0.0
+      },
+      "step": {
+        "path": "build/flexi_gap_profile/ours.cg.5",
+        "instructions": 1109368305,
+        "top_self": [
+          {
+            "function": "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const",
+            "instructions": 110739462,
+            "fraction": 0.0998220892925186
+          },
+          {
+            "function": "reactive::DGOperator::apply_diffusion(reactive::ParallelVector const&, reactive::ParallelVector&, bool, double) const::{lambda()#1}::operator()() const",
+            "instructions": 108049095,
+            "fraction": 0.0973969551077088
+          },
+          {
+            "function": "reactive::DGOperator::apply_diffusion(reactive::ParallelVector const&, reactive::ParallelVector&, bool, double) const::{lambda()#1}::operator()() const::{lambda(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&)#1}::operator()(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&) const",
+            "instructions": 91739949,
+            "fraction": 0.08269566435828542
+          },
+          {
+            "function": "_int_free_merge_chunk",
+            "instructions": 61750039,
+            "fraction": 0.05566234290423504
+          },
+          {
+            "function": "reactive::Transport::evaluate(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&, bool, reactive::Primitive const*, bool) const",
+            "instructions": 59228160,
+            "fraction": 0.05338908614303705
+          },
+          {
+            "function": "free",
+            "instructions": 58960065,
+            "fraction": 0.053147421586016916
+          },
+          {
+            "function": "reactive::Transport::add_tensor_product(reactive::TransportPoint const&, unsigned int, unsigned int, std::vector<double, std::allocator<double> > const&, double, std::vector<double, std::allocator<double> >&) const",
+            "instructions": 58589184,
+            "fraction": 0.05281310430083001
+          },
+          {
+            "function": "_int_malloc",
+            "instructions": 50161172,
+            "fraction": 0.04521597721326643
+          },
+          {
+            "function": "malloc",
+            "instructions": 49518206,
+            "fraction": 0.0446363987296356
+          },
+          {
+            "function": "reactive::DGOperator::apply_explicit(reactive::ParallelVector const&, reactive::ParallelVector&, double) const::{lambda()#1}::operator()() const",
+            "instructions": 46728411,
+            "fraction": 0.042121638764503914
+          },
+          {
+            "function": "reactive::Physics::primitive(std::vector<double, std::allocator<double> > const&, double, bool) const",
+            "instructions": 40026112,
+            "fraction": 0.036080093346456295
+          },
+          {
+            "function": "operator new(unsigned long)",
+            "instructions": 36476097,
+            "fraction": 0.03288006051335674
+          },
+          {
+            "function": "dealii::FullMatrix<double>::FullMatrix(unsigned long)",
+            "instructions": 32514048,
+            "fraction": 0.029308614509227393
+          },
+          {
+            "function": "std::vector<double, std::allocator<double> >::_M_fill_assign(unsigned long, double const&)",
+            "instructions": 30584832,
+            "fraction": 0.02756959240871768
+          },
+          {
+            "function": "dealii::EnableObserverPointer::~EnableObserverPointer()",
+            "instructions": 27979776,
+            "fraction": 0.025221358744335138
+          },
+          {
+            "function": "0x0000000009bca300",
+            "instructions": 24772608,
+            "fraction": 0.022330372959411347
+          },
+          {
+            "function": "_int_free_chunk",
+            "instructions": 23460188,
+            "fraction": 0.021147339341013534
+          },
+          {
+            "function": "reactive::TransportPoint::~TransportPoint()",
+            "instructions": 22953984,
+            "fraction": 0.020691040023899005
+          },
+          {
+            "function": "void std::vector<double, std::allocator<double> >::_M_range_insert<__gnu_cxx::__normal_iterator<double const*, std::vector<double, std::allocator<double> > > >(__gnu_cxx::__normal_iterator<double*, std::vector<double, std::allocator<double> > >, __gnu_cxx::__normal_iterator<double const*, std::vector<double, std::allocator<double> > >, __gnu_cxx::__normal_iterator<double const*, std::vector<double, std::allocator<double> > >, std::forward_iterator_tag) [clone .isra.0]",
+            "instructions": 22364160,
+            "fraction": 0.020159364477246356
+          },
+          {
+            "function": "_int_free_maybe_trim",
+            "instructions": 19417468,
+            "fraction": 0.017503175376909656
+          }
+        ],
+        "selected_calls": {
+          "operator new(unsigned long)": 1736957,
+          "reactive::DGOperator::evaluate(double const*, reactive::BasisEvaluation const&, std::vector<double, std::allocator<double> >&, std::array<std::vector<double, std::allocator<double> >, 3ul>*) const": 159744,
+          "dealii::FullMatrix<double>::FullMatrix(unsigned long)": 774144,
+          "dealii::EnableObserverPointer::~EnableObserverPointer()": 1216512,
+          "reactive::Transport::evaluate(std::vector<double, std::allocator<double> > const&, std::array<std::vector<double, std::allocator<double> >, 3ul> const&, bool, reactive::Primitive const*, bool) const": 49152,
+          "malloc": 1736957,
+          "_int_malloc": 256229,
+          "__libc_malloc2": 256229
+        },
+        "heap_self_instructions": 316427765,
+        "heap_instruction_fraction": 0.28523238276579393,
+        "empty_matrix_and_observer_self_instructions": 69783552,
+        "empty_matrix_and_observer_instruction_fraction": 0.06290386311334178
+      }
+    },
+    "flexi": {
+      "path": "build/flexi_gap_profile/flexi.cg.144800",
+      "instructions": 1577243914,
+      "top_self": [
+        {
+          "function": "0x0000000000114dc0",
+          "instructions": 388439382,
+          "fraction": 0.2462773059715861
+        },
+        {
+          "function": "0x00000000001140b0",
+          "instructions": 117341754,
+          "fraction": 0.07439670742010547
+        },
+        {
+          "function": "__mod_flux_MOD_evaldiffflux3d_point",
+          "instructions": 102858752,
+          "fraction": 0.06521423293315684
+        },
+        {
+          "function": "0x0000000000121d60",
+          "instructions": 100525056,
+          "fraction": 0.0637346291893823
+        },
+        {
+          "function": "__mod_prolongtofacelifting_MOD_prolongtoface",
+          "instructions": 97562958,
+          "fraction": 0.0618566076774857
+        },
+        {
+          "function": "__mod_riemann_MOD_riemann_side",
+          "instructions": 94844932,
+          "fraction": 0.06013333204720801
+        },
+        {
+          "function": "__mod_riemann_MOD_viscousflux_side",
+          "instructions": 91806724,
+          "fraction": 0.058207055475124184
+        },
+        {
+          "function": "__mod_volint_MOD_volint_weakform",
+          "instructions": 73000678,
+          "fraction": 0.046283696105610714
+        },
+        {
+          "function": "__mod_surfintcons_MOD_dosurfint",
+          "instructions": 65563648,
+          "fraction": 0.04156849008453362
+        },
+        {
+          "function": "__mod_fillflux_MOD_fillflux",
+          "instructions": 51158140,
+          "fraction": 0.03243514813777877
+        },
+        {
+          "function": "__mod_lifting_MOD_lifting_br2",
+          "instructions": 44762156,
+          "fraction": 0.028379983338455286
+        },
+        {
+          "function": "__mod_flux_MOD_evaldiffflux3d_surface",
+          "instructions": 43327488,
+          "fraction": 0.027470378941021546
+        },
+        {
+          "function": "__mod_eos_MOD_constoprim",
+          "instructions": 39452672,
+          "fraction": 0.025013678385320433
+        },
+        {
+          "function": "__mod_surfintcons_MOD_surfint",
+          "instructions": 34634784,
+          "fraction": 0.02195905382330104
+        },
+        {
+          "function": "0x0000000000120ac0",
+          "instructions": 33508352,
+          "fraction": 0.02124487639646077
+        },
+        {
+          "function": "__mod_prolongtofacecons_MOD_prolongtoface",
+          "instructions": 32520986,
+          "fraction": 0.02061886922582857
+        },
+        {
+          "function": "__mod_applyjacobianlifting_MOD_applyjacobian_select",
+          "instructions": 27364770,
+          "fraction": 0.017349738843246535
+        },
+        {
+          "function": "__mod_equation_MOD_getprimitivestatesurface",
+          "instructions": 26821508,
+          "fraction": 0.01700530131194407
+        },
+        {
+          "function": "0x00000000000e9cd0",
+          "instructions": 18493440,
+          "fraction": 0.011725161743118953
+        },
+        {
+          "function": "__mod_flux_MOD_evaleulerflux1d_fast",
+          "instructions": 16908288,
+          "fraction": 0.010720147879423042
+        }
+      ],
+      "selected_calls": {
+        "__mod_dg_MOD_dgtimederivative_weakform": 86,
+        "__mod_eos_MOD_constoprim_volume": 86,
+        "malloc": 690
+      },
+      "heap_self_instructions": 42656,
+      "heap_instruction_fraction": 2.7044643901539253e-05,
+      "empty_matrix_and_observer_self_instructions": 0,
+      "empty_matrix_and_observer_instruction_fraction": 0.0
+    },
+    "flexi_rhs_calls": 86,
+    "flexi_instructions_per_rhs": 18340045.51162791
+  },
+  "caveats": [
+    "Wall component fractions are estimates from separately timed kernels, not a synchronized full-step trace.",
+    "Allocation counters count C++ new requests across ranks, not peak resident memory; allocation traffic is cumulative.",
+    "Native probe includes lightweight counting overhead. Callgrind instruction percentages are not wall-time percentages.",
+    "FLEXI instruction profile is single-rank t*=0.2 and collects only DG residual calls; our instruction profile uses one-rank fixed-state components.",
+    "Compiler experiment recompiles only DGOperator, ViscousDG, Physics, Transport and Mesh with final -O3 -march=native; production build is unchanged.",
+    "FLEXI evolves five fields, our constant-air model six. Both use three RK stages, with different RK3 formulas.",
+    "Some internal FLEXI routine names are stripped in the stock library; their addresses are retained, not guessed."
+  ],
+  "completed_utc": "2026-11-13T14:51:37.226769+00:00",
+  "production_code_files_verified_unchanged": 87,
+  "parent_files_verified_unchanged": 45,
+  "flexi_binary_verified_unchanged": true
+}

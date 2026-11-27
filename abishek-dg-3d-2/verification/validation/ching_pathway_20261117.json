@@ -1,0 +1,577 @@
+{
+  "completed_utc": "2026-11-17T06:22:25.774326+00:00",
+  "scope": "Selectable conservative positivity component adapted from Ching et al.; original Aswin remains default",
+  "reference": "https://arxiv.org/html/2310.17637",
+  "build": {
+    "binary_sha256": "1161a0f2d5dbddab62562805e6a63b8102e476a1b05870d776c467a081a769ab",
+    "baseline_binary_sha256": "40437bb822942f7bed461589853b3a2324dc11ee76d7b2c24b5ae54d197da9af",
+    "configure_log": "build/ching_configure.log",
+    "log": "build/ching_build.log"
+  },
+  "unchanged_algorithm_sources": [
+    "source/Positivity.cc",
+    "source/Physics.cc",
+    "source/Transport.cc",
+    "source/ElementMatrices.cc",
+    "source/Overintegration.cc",
+    "source/ViscousDG.cc",
+    "source/LSERK.cc",
+    "source/SSPRK3.cc",
+    "source/IMEXARK3.cc",
+    "source/TimeIntegrator.cc",
+    "source/ImplicitSolve.cc",
+    "source/SplitOperators.cc"
+  ],
+  "aswin_source_sha256": "c6cac847a07be34529d1c871fb1a291aec99187b6205ec8c7e644d1a59bbbfa4",
+  "prepared_case_files_unchanged": true,
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  },
+  "core_tests": {
+    "1": {
+      "categories": [
+        "physics",
+        "cantera",
+        "transport",
+        "mass",
+        "positivity",
+        "ching_positivity",
+        "dg_transport",
+        "chemistry",
+        "implicit",
+        "integrators",
+        "mpi",
+        "dimensional_reduction",
+        "taylor_green",
+        "gradient_options",
+        "overintegration",
+        "lifted_diagnostics"
+      ],
+      "log": "build/ching_all_tests_1.log"
+    },
+    "6": {
+      "categories": [
+        "ching_positivity"
+      ],
+      "log": "build/ching_tests_6.log"
+    }
+  },
+  "cli_checks": {
+    "count": 27,
+    "max_steps_per_invocation": 3,
+    "log": "build/ching_cli_tests.log",
+    "checks": [
+      {
+        "check": "fixed_dt_bypasses_adaptive_cap",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "ching_lserk2",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "ching_ssprk3",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "ching_imex_cd",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "ching_imex_c",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "ching_executable_option",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "reject_unknown_correction_option",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "lf_history_only",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "constant_properties_nonreacting",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "reject_reacting_constant_properties",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "nodal_primitive_parameter",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "nodal_primitive_executable_option",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "reject_unknown_gradient_option",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "independent_gauss_parameters",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "gauss_executable_options",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "automatic_fluid_gauss",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "check": "reject_underintegrated_fluid",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_underintegrated_chemistry",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_negative_gauss",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_noninteger_gauss",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_invalid_fluid_rule",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "max_steps_is_incomplete",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_initial_projection_l2",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_mass_lobatto",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_correction_aswin_nodal",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_chemistry_quadrature_gll",
+        "exit_code": 1,
+        "passed": true
+      },
+      {
+        "check": "reject_integrator_lserk4",
+        "exit_code": 1,
+        "passed": true
+      }
+    ]
+  },
+  "reference_plot_tests": {
+    "count": 6,
+    "log": "build/ching_reference_tests.log"
+  },
+  "smokes": {
+    "scope": "Ten fixed steps per invocation, hard max steps 10, max retries 0; no long run",
+    "binary_sha256": "1161a0f2d5dbddab62562805e6a63b8102e476a1b05870d776c467a081a769ab",
+    "runs": {
+      "baseline_aswin": {
+        "status": {
+          "completed": true,
+          "time": 9.99999999999e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 1.935815307,
+          "mpi_ranks": 6,
+          "error": ""
+        },
+        "correction_statistics": {
+          "scope": "Completed cell repairs including initial state and rejected stage attempts",
+          "checked_cells": 16384,
+          "species_cells": 15360,
+          "dependent_cells": 0,
+          "clipped_nodes": 72480,
+          "thermodynamic_cells": 0,
+          "certified_cells": 16384,
+          "min_species_factor": 0,
+          "min_thermal_factor": 1,
+          "max_mass_fraction_undershoot": 0.00013667991628907728,
+          "max_clip_mass_fraction_change": 1.6439475900105463e-05,
+          "max_post_clip_mean_error": 0
+        },
+        "inventories": {
+          "mass_relative_drift": -1.0223824812952858e-15,
+          "energy_relative_drift": 3.490867973671194e-16,
+          "element_relative_drift": {
+            "H": 4.5628824669137704e-05,
+            "O": 4.458027323951314e-05,
+            "N": -1.1837964080757353e-05
+          },
+          "min_nodal_mass_fraction": 0.0,
+          "min_nodal_temperature": 349.94513471099754,
+          "max_nodal_temperature": 1549.4385714372163
+        }
+      },
+      "current_aswin": {
+        "status": {
+          "completed": true,
+          "time": 9.99999999999e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 2.013984909,
+          "mpi_ranks": 6,
+          "error": ""
+        },
+        "correction_statistics": {
+          "scope": "Completed cell repairs including initial state and rejected stage attempts",
+          "correction": "aswin",
+          "checked_cells": 16384,
+          "species_cells": 15360,
+          "dependent_cells": 0,
+          "clipped_nodes": 72480,
+          "thermodynamic_cells": 0,
+          "certified_cells": 16384,
+          "density_cells": 0,
+          "full_state_cells": 0,
+          "min_species_factor": 0,
+          "min_thermal_factor": 1,
+          "min_density_factor": 1,
+          "min_full_state_factor": 1,
+          "max_mass_fraction_undershoot": 0.00013667991628907728,
+          "max_clip_mass_fraction_change": 1.6439475900105463e-05,
+          "max_post_clip_mean_error": 0,
+          "max_precorrection_mean_error": 0
+        },
+        "inventories": {
+          "mass_relative_drift": -1.0223824812952858e-15,
+          "energy_relative_drift": 3.490867973671194e-16,
+          "element_relative_drift": {
+            "H": 4.5628824669137704e-05,
+            "O": 4.458027323951314e-05,
+            "N": -1.1837964080757353e-05
+          },
+          "min_nodal_mass_fraction": 0.0,
+          "min_nodal_temperature": 349.94513471099754,
+          "max_nodal_temperature": 1549.4385714372163
+        }
+      },
+      "ching_profile_r6": {
+        "status": {
+          "completed": true,
+          "time": 9.99999999999e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 4.952804043,
+          "mpi_ranks": 6,
+          "error": ""
+        },
+        "correction_statistics": {
+          "scope": "Completed cell repairs including initial state and rejected stage attempts",
+          "correction": "ching",
+          "checked_cells": 16384,
+          "species_cells": 11520,
+          "dependent_cells": 0,
+          "clipped_nodes": 0,
+          "thermodynamic_cells": 0,
+          "certified_cells": 1568,
+          "density_cells": 0,
+          "full_state_cells": 0,
+          "min_species_factor": 0.18350544393609305,
+          "min_thermal_factor": 1,
+          "min_density_factor": 1,
+          "min_full_state_factor": 1,
+          "max_mass_fraction_undershoot": 0.00013633666433263212,
+          "max_clip_mass_fraction_change": 0,
+          "max_post_clip_mean_error": 0,
+          "max_precorrection_mean_error": 5.924348334542748e-16
+        },
+        "inventories": {
+          "mass_relative_drift": -6.134294887771714e-16,
+          "energy_relative_drift": -0.0,
+          "element_relative_drift": {
+            "H": -6.55962624456318e-16,
+            "O": -7.57756609827067e-16,
+            "N": -5.174585358472579e-16
+          },
+          "min_nodal_mass_fraction": 0.0,
+          "min_nodal_temperature": 349.94513466334064,
+          "max_nodal_temperature": 1548.3934767984888
+        }
+      },
+      "ching_profile_r1": {
+        "status": {
+          "completed": true,
+          "time": 9.99999999999e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 18.597068296,
+          "mpi_ranks": 1,
+          "error": ""
+        },
+        "correction_statistics": {
+          "scope": "Completed cell repairs including initial state and rejected stage attempts",
+          "correction": "ching",
+          "checked_cells": 16384,
+          "species_cells": 11520,
+          "dependent_cells": 0,
+          "clipped_nodes": 0,
+          "thermodynamic_cells": 0,
+          "certified_cells": 1568,
+          "density_cells": 0,
+          "full_state_cells": 0,
+          "min_species_factor": 0.18350544393609308,
+          "min_thermal_factor": 1,
+          "min_density_factor": 1,
+          "min_full_state_factor": 1,
+          "max_mass_fraction_undershoot": 0.00013633666433263212,
+          "max_clip_mass_fraction_change": 0,
+          "max_post_clip_mean_error": 0,
+          "max_precorrection_mean_error": 5.924348334542748e-16
+        },
+        "inventories": {
+          "mass_relative_drift": -1.6358119700724568e-15,
+          "energy_relative_drift": 3.490867973671188e-16,
+          "element_relative_drift": {
+            "H": -2.1865420815210627e-16,
+            "O": -6.314638415225561e-16,
+            "N": -1.9404695094272162e-15
+          },
+          "min_nodal_mass_fraction": 0.0,
+          "min_nodal_temperature": 349.94513466334064,
+          "max_nodal_temperature": 1548.3934767984888
+        }
+      },
+      "ching_smooth_r6": {
+        "status": {
+          "completed": true,
+          "time": 9.99999999999e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 2.062475488,
+          "mpi_ranks": 6,
+          "error": ""
+        },
+        "correction_statistics": {
+          "scope": "Completed cell repairs including initial state and rejected stage attempts",
+          "correction": "ching",
+          "checked_cells": 16384,
+          "species_cells": 0,
+          "dependent_cells": 0,
+          "clipped_nodes": 0,
+          "thermodynamic_cells": 0,
+          "certified_cells": 16384,
+          "density_cells": 0,
+          "full_state_cells": 0,
+          "min_species_factor": 1,
+          "min_thermal_factor": 1,
+          "min_density_factor": 1,
+          "min_full_state_factor": 1,
+          "max_mass_fraction_undershoot": 0,
+          "max_clip_mass_fraction_change": 0,
+          "max_post_clip_mean_error": 0,
+          "max_precorrection_mean_error": 0
+        },
+        "inventories": {
+          "mass_relative_drift": 1.7618932058930336e-16,
+          "energy_relative_drift": -6.847628838747565e-16,
+          "element_relative_drift": {
+            "H": -1.1668386521405211e-15,
+            "O": -1.473394028418976e-15,
+            "N": 6.868979360206761e-16
+          },
+          "min_nodal_mass_fraction": 9.995007290326227e-05,
+          "min_nodal_temperature": 1299.8158902263708,
+          "max_nodal_temperature": 1300.1864532430081
+        }
+      },
+      "ching_smooth_r1": {
+        "status": {
+          "completed": true,
+          "time": 9.99999999999e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 4.971151574,
+          "mpi_ranks": 1,
+          "error": ""
+        },
+        "correction_statistics": {
+          "scope": "Completed cell repairs including initial state and rejected stage attempts",
+          "correction": "ching",
+          "checked_cells": 16384,
+          "species_cells": 0,
+          "dependent_cells": 0,
+          "clipped_nodes": 0,
+          "thermodynamic_cells": 0,
+          "certified_cells": 16384,
+          "density_cells": 0,
+          "full_state_cells": 0,
+          "min_species_factor": 1,
+          "min_thermal_factor": 1,
+          "min_density_factor": 1,
+          "min_full_state_factor": 1,
+          "max_mass_fraction_undershoot": 0,
+          "max_clip_mass_fraction_change": 0,
+          "max_post_clip_mean_error": 0,
+          "max_precorrection_mean_error": 0
+        },
+        "inventories": {
+          "mass_relative_drift": -5.81424757944699e-15,
+          "energy_relative_drift": -8.673663195746857e-15,
+          "element_relative_drift": {
+            "H": 6.09349073895609e-15,
+            "O": -3.157272918040654e-15,
+            "N": -6.8689793602067336e-15
+          },
+          "min_nodal_mass_fraction": 9.995007290326227e-05,
+          "min_nodal_temperature": 1299.8158902263708,
+          "max_nodal_temperature": 1300.1864532430081
+        }
+      },
+      "ching_nonreacting": {
+        "status": {
+          "completed": true,
+          "time": 9.99999999999e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 1.139705352,
+          "mpi_ranks": 6,
+          "error": ""
+        },
+        "correction_statistics": {
+          "scope": "Completed cell repairs including initial state and rejected stage attempts",
+          "correction": "ching",
+          "checked_cells": 16384,
+          "species_cells": 0,
+          "dependent_cells": 0,
+          "clipped_nodes": 0,
+          "thermodynamic_cells": 0,
+          "certified_cells": 16384,
+          "density_cells": 0,
+          "full_state_cells": 0,
+          "min_species_factor": 1,
+          "min_thermal_factor": 1,
+          "min_density_factor": 1,
+          "min_full_state_factor": 1,
+          "max_mass_fraction_undershoot": 0,
+          "max_clip_mass_fraction_change": 0,
+          "max_post_clip_mean_error": 0,
+          "max_precorrection_mean_error": 0
+        },
+        "inventories": {
+          "mass_relative_drift": -1.6328451612153546e-15,
+          "energy_relative_drift": 2.2148847385883969e-16,
+          "element_relative_drift": {
+            "O": -3.1854177940213743e-16,
+            "N": -1.9353385815045087e-15
+          },
+          "min_nodal_mass_fraction": 0.23299999999999982,
+          "min_nodal_temperature": 349.9446368302287,
+          "max_nodal_temperature": 350.0554462150152
+        }
+      }
+    },
+    "aswin_saved_states_byte_identical": {
+      "initial.csv": true,
+      "final.csv": true
+    },
+    "one_six_rank_max_scaled_state_difference": 3.0224472077480996e-16
+  },
+  "frontend": {
+    "status": {
+      "completed": true,
+      "time": 3e-13,
+      "steps": 3,
+      "rejected_steps": 0,
+      "wall_seconds": 0.187665322,
+      "mpi_ranks": 6,
+      "error": ""
+    },
+    "folder": "build/ching_frontend_smoke/compressible_hllc_8_p1_smoke_ching",
+    "automatic_plots": [
+      "conservation.png",
+      "dissipation.png",
+      "dissipation_lifted.png",
+      "enstrophy.png",
+      "enstrophy_density_weighted.png",
+      "enstrophy_lifting.png",
+      "kinetic_energy.png",
+      "overview.png",
+      "reference_comparison.png",
+      "thermodynamics.png",
+      "timestepping.png"
+    ]
+  },
+  "max_steps_any_executable_smoke": 10,
+  "full_tgv_runs_launched": false,
+  "limitations": [
+    "Existing stages and BR2 are retained; no entropy bounding or viscous LF switching.",
+    "The positivity component is adapted to NASA Tmin/Tmax; the full paper scheme/theorem is not reproduced.",
+    "An inadmissible original mean is rejected; BR2 does not supply an unconditional positive-mean guarantee.",
+    "Finite high-order 3D check sets do not prove positivity everywhere.",
+    "Backend mass-fraction tolerance remains 1e-12; tiny negative means within it are not changed.",
+    "Ten-step checks establish implementation behavior, not long-time stability or benchmark accuracy.",
+    "Short timings are not production estimates; general conservative EOS limiting costs more than Aswin."
+  ],
+  "new_files": [
+    "docs/ChingPositivity.md",
+    "source/ChingPositivity.cc",
+    "tests/ChingPositivityTests.cc",
+    "tests/run_ching_smokes.py",
+    "verification/validation/ching_pathway_20261117.json"
+  ],
+  "modified_files": [
+    "CMakeLists.txt",
+    "README.md",
+    "docs/FileManifest.md",
+    "docs/QuadratureCorrection.md",
+    "include/DGOperator.h",
+    "include/Parameters.h",
+    "include/Positivity.h",
+    "source/CorrectionDiagnostics.cc",
+    "source/DGOperator.cc",
+    "source/FluidWorkspace.cc",
+    "source/Output.cc",
+    "source/Parameters.cc",
+    "source/main.cc",
+    "tests/TestRunner.cc",
+    "tests/TestSupport.h",
+    "tests/run_cli_tests.py",
+    "verification/tgv/InitialState.cc",
+    "verification/tgv/plots.py",
+    "verification/tgv/reference_plots.py",
+    "verification/tgv/run.py",
+    "verification/tgv/sweep.py"
+  ]
+}

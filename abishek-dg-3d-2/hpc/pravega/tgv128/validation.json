@@ -1,0 +1,71 @@
+{
+  "validated_utc": "2026-11-18T05:50:34.351682+00:00",
+  "offline_workflow_tests": 20,
+  "original_solver_sources_unchanged": true,
+  "source_and_header_hashes_checked": 57,
+  "archived_cell_replay": {
+    "passed": true,
+    "actual_CXX_implementation": true,
+    "Aswin_failure_reproduced": true,
+    "Ching_factor": 0.9992074541815832,
+    "minimum_repaired_temperature_K": 300.01741175970955,
+    "checked_points": 4877,
+    "maximum_relative_component_mean_error": 5.357076367430076e-16,
+    "broad_air_replay_passed": true,
+    "time_steps": 0
+  },
+  "local_smokes": [
+    {
+      "name": "low_mach_lf",
+      "status": {
+        "completed": true,
+        "time": 5.154599094332372e-07,
+        "steps": 9,
+        "rejected_steps": 0,
+        "wall_seconds": 4.048313846,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "fluid_gauss_points": 6,
+      "correction": "aswin",
+      "end_star": 0.021795587913615237,
+      "maximum_total_solver_steps": 11,
+      "mesh": "8^3 elements, p=3"
+    },
+    {
+      "name": "compressible_hllc_200k_ching",
+      "status": {
+        "completed": true,
+        "time": 1.6205219743575435e-08,
+        "steps": 9,
+        "rejected_steps": 0,
+        "wall_seconds": 8.786904511,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "fluid_gauss_points": 6,
+      "correction": "ching",
+      "end_star": 0.01713931173686834,
+      "maximum_total_solver_steps": 11,
+      "mesh": "8^3 elements, p=3"
+    }
+  ],
+  "thermodynamics_EOS_inverse_tests": 24,
+  "maximum_inverse_temperature_error_K": 7.155335879360791e-08,
+  "production": {
+    "cells_per_axis": 32,
+    "degree": 3,
+    "dofs_per_axis": 128,
+    "ranks": 1536,
+    "nodes": 32,
+    "partition": "medium",
+    "walltime": "08:00:00",
+    "end_star": 20.0,
+    "independent_jobs": 2
+  },
+  "remote_actions_by_assistant": false,
+  "production_simulations_executed_by_assistant": false,
+  "generated_production_job_Bash_syntax_checks": 2,
+  "Python_3_6_launcher_syntax": "passed",
+  "campaign_manifest_sha256": "4a9af1a6b834c77d5f2e9c40a99482541b54d4cc56b314e6f190108cf41cdd94"
+}

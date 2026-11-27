@@ -1,0 +1,381 @@
+{
+  "job_id": 449938,
+  "source": "User-provided rank-sweep console output",
+  "source_transcript_sha256": "6a45b08403376a45365f2499a8ec333c6571ba28234a084ff88791d68c10da01",
+  "allocation": {
+    "nodes": [
+      "cn162",
+      "cn163"
+    ],
+    "cores": 96,
+    "partition": "debug"
+  },
+  "mesh": {
+    "cells_per_axis": 16,
+    "degree": 3,
+    "scalar_dofs_per_axis": 64
+  },
+  "measurements": {
+    "low_mach_lf": {
+      "12": {
+        "status": {
+          "completed": false,
+          "time": 3.041994641935695e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 15.295181978,
+          "mpi_ranks": 12,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 1.3326,
+        "warm_rk_seconds": 1.1494,
+        "dt_star": 0.0012863,
+        "speedup_vs_12": 1.0,
+        "placement_verified": true
+      },
+      "24": {
+        "status": {
+          "completed": false,
+          "time": 3.041994641935695e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 7.811780544,
+          "mpi_ranks": 24,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.724,
+        "warm_rk_seconds": 0.6305,
+        "dt_star": 0.0012863,
+        "speedup_vs_12": 1.84,
+        "placement_verified": true
+      },
+      "48": {
+        "status": {
+          "completed": false,
+          "time": 3.041994641935694e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 4.812250463,
+          "mpi_ranks": 48,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.4451,
+        "warm_rk_seconds": 0.3864,
+        "dt_star": 0.0012863,
+        "speedup_vs_12": 2.994,
+        "placement_verified": true
+      },
+      "96": {
+        "status": {
+          "completed": false,
+          "time": 3.041994641935694e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 3.743306378,
+          "mpi_ranks": 96,
+          "error": "Maximum step count reached before final time"
+        },
+        "launcher_exit_code": 255,
+        "classification": "Ten-step numerical check complete; launcher exit 255 remains unexplained",
+        "warm_cycle_seconds": 0.22881772950000012,
+        "warm_rk_seconds": 0.19900840949999998,
+        "placement_verified": true,
+        "reviewed_numerical_trajectory": true,
+        "max_scaled_physical_difference_vs_job449931": 0.0
+      }
+    },
+    "low_mach_hllc": {
+      "12": {
+        "status": {
+          "completed": false,
+          "time": 3.0419946455237025e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 14.544190185,
+          "mpi_ranks": 12,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 1.3657,
+        "warm_rk_seconds": 1.1817,
+        "dt_star": 0.0012863,
+        "speedup_vs_12": 1.0,
+        "placement_verified": true
+      },
+      "24": {
+        "status": {
+          "completed": false,
+          "time": 3.0419946455237025e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 7.991319191,
+          "mpi_ranks": 24,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.7427,
+        "warm_rk_seconds": 0.649,
+        "dt_star": 0.0012863,
+        "speedup_vs_12": 1.839,
+        "placement_verified": true
+      },
+      "48": {
+        "status": {
+          "completed": false,
+          "time": 3.0419946455237025e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 4.936876303,
+          "mpi_ranks": 48,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.4581,
+        "warm_rk_seconds": 0.3994,
+        "dt_star": 0.0012863,
+        "speedup_vs_12": 2.981,
+        "placement_verified": true
+      },
+      "96": {
+        "status": {
+          "completed": false,
+          "time": 3.0419946455237025e-07,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 2.831557271,
+          "mpi_ranks": 96,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.2381,
+        "warm_rk_seconds": 0.208,
+        "dt_star": 0.0012863,
+        "speedup_vs_12": 5.736,
+        "placement_verified": true
+      }
+    },
+    "compressible_hllc": {
+      "12": {
+        "status": {
+          "completed": false,
+          "time": 9.132794581477206e-09,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 14.946411531,
+          "mpi_ranks": 12,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 1.4086,
+        "warm_rk_seconds": 1.2094,
+        "dt_star": 0.00096542,
+        "speedup_vs_12": 1.0,
+        "placement_verified": true
+      },
+      "24": {
+        "status": {
+          "completed": false,
+          "time": 9.132794581477208e-09,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 8.276035915,
+          "mpi_ranks": 24,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.7719,
+        "warm_rk_seconds": 0.6712,
+        "dt_star": 0.00096542,
+        "speedup_vs_12": 1.825,
+        "placement_verified": true
+      },
+      "48": {
+        "status": {
+          "completed": false,
+          "time": 9.132794581477208e-09,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 5.136265978,
+          "mpi_ranks": 48,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.4786,
+        "warm_rk_seconds": 0.4132,
+        "dt_star": 0.00096542,
+        "speedup_vs_12": 2.943,
+        "placement_verified": true
+      },
+      "96": {
+        "status": {
+          "completed": false,
+          "time": 9.132794581477208e-09,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 2.809356263,
+          "mpi_ranks": 96,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 0.2486,
+        "warm_rk_seconds": 0.2165,
+        "dt_star": 0.00096542,
+        "speedup_vs_12": 5.666,
+        "placement_verified": true
+      }
+    },
+    "reacting_aswin": {
+      "12": {
+        "status": {
+          "completed": false,
+          "time": 5.857558776925937e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 92.878056179,
+          "mpi_ranks": 12,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 9.1155,
+        "warm_rk_seconds": 7.7141,
+        "dt_star": 6.1917e-05,
+        "speedup_vs_12": 1.0,
+        "placement_verified": true
+      },
+      "24": {
+        "status": {
+          "completed": false,
+          "time": 5.857558776925937e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 49.683101669,
+          "mpi_ranks": 24,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 4.8648,
+        "warm_rk_seconds": 4.1575,
+        "dt_star": 6.1917e-05,
+        "speedup_vs_12": 1.874,
+        "placement_verified": true
+      },
+      "48": {
+        "status": {
+          "completed": false,
+          "time": 5.857558776925937e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 28.576327943,
+          "mpi_ranks": 48,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 2.7885,
+        "warm_rk_seconds": 2.3732,
+        "dt_star": 6.1917e-05,
+        "speedup_vs_12": 3.269,
+        "placement_verified": true
+      },
+      "96": {
+        "status": {
+          "completed": false,
+          "time": 5.857558776925937e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 15.477082888,
+          "mpi_ranks": 96,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 1.4793,
+        "warm_rk_seconds": 1.2624,
+        "dt_star": 6.1917e-05,
+        "speedup_vs_12": 6.162,
+        "placement_verified": true
+      }
+    },
+    "reacting_ching": {
+      "12": {
+        "status": {
+          "completed": false,
+          "time": 5.93381705501562e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 135.191639831,
+          "mpi_ranks": 12,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 13.2271,
+        "warm_rk_seconds": 11.7925,
+        "dt_star": 6.2727e-05,
+        "speedup_vs_12": 1.0,
+        "placement_verified": true
+      },
+      "24": {
+        "status": {
+          "completed": false,
+          "time": 5.93381705501562e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 68.998308812,
+          "mpi_ranks": 24,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 6.74,
+        "warm_rk_seconds": 6.041,
+        "dt_star": 6.2727e-05,
+        "speedup_vs_12": 1.962,
+        "placement_verified": true
+      },
+      "48": {
+        "status": {
+          "completed": false,
+          "time": 5.93381705501562e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 41.952353666,
+          "mpi_ranks": 48,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 4.0883,
+        "warm_rk_seconds": 3.6664,
+        "dt_star": 6.2727e-05,
+        "speedup_vs_12": 3.235,
+        "placement_verified": true
+      },
+      "96": {
+        "status": {
+          "completed": false,
+          "time": 5.933817055015621e-10,
+          "steps": 10,
+          "rejected_steps": 0,
+          "wall_seconds": 22.491579742,
+          "mpi_ranks": 96,
+          "error": "Maximum step count reached before final time"
+        },
+        "warm_cycle_seconds": 2.1614,
+        "warm_rk_seconds": 1.9481,
+        "dt_star": 6.2727e-05,
+        "speedup_vs_12": 6.12,
+        "placement_verified": true
+      }
+    }
+  },
+  "unresolved": [
+    "The low_mach_lf r96 trajectory and pinning are verified from the full user-supplied log/history, but mpirun exit 255 remains unexplained.",
+    "Slurm bootstrap steps all reported COMPLETED 0:0; the overall FAILED 2:0 is the checker counting this anomaly twice.",
+    "No reported MPI abort, signal or additional numerical error appears in the supplied full run log.",
+    "One short initial-state sample per configuration; no production stability or turbulent-phase speed claim."
+  ],
+  "clean_case_scaling": {
+    "low_mach_hllc": {
+      "speedup_12_to_96": 5.7358252834943295,
+      "speedup_48_to_96": 1.9239815203695927,
+      "parallel_efficiency_12_to_96": 0.7169781604367912
+    },
+    "compressible_hllc": {
+      "speedup_12_to_96": 5.666130329847144,
+      "speedup_48_to_96": 1.925181013676589,
+      "parallel_efficiency_12_to_96": 0.708266291230893
+    },
+    "reacting_aswin": {
+      "speedup_12_to_96": 6.162036098154533,
+      "speedup_48_to_96": 1.8850131819103628,
+      "parallel_efficiency_12_to_96": 0.7702545122693166
+    },
+    "reacting_ching": {
+      "speedup_12_to_96": 6.119690941056723,
+      "speedup_48_to_96": 1.8915055056907562,
+      "parallel_efficiency_12_to_96": 0.7649613676320903
+    }
+  },
+  "launcher_review_transcript_sha256": "241cd64d738ee8fc76acfb03ad4704849f5d9cf55c345e947b29960fbae14c7e"
+}

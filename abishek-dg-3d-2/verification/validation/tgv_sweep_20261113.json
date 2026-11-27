@@ -1,0 +1,37 @@
+{
+  "scope": "TGV campaign orchestration and plots only; no C++ changes",
+  "binary_sha256": "bed378f9a9a7fc86c182f08a19f03b12ea64950bdda5381bd53557fc2176007a",
+  "dry_run_cases": 9,
+  "executed_checks": [
+    {
+      "cells": 8,
+      "degree": 1,
+      "end_star": 0.02,
+      "ranks": 2,
+      "steps": 3,
+      "rejected_steps": 0
+    },
+    {
+      "cells": 8,
+      "degree": 2,
+      "end_star": 0.02,
+      "ranks": 2,
+      "steps": 6,
+      "rejected_steps": 0
+    }
+  ],
+  "plot_groups": [
+    "conservation.png",
+    "dissipation.png",
+    "enstrophy.png",
+    "kinetic_energy.png",
+    "thermodynamics.png",
+    "timestepping.png"
+  ],
+  "controls": {
+    "--resume": "passed: no MPI launch and no new attempt for completed cases",
+    "--plot-only": "passed: no MPI launch and no new attempt for completed cases"
+  },
+  "workflow_output": "build/tgv_sweep_workflow_check",
+  "full_nine_case_campaign_executed": false
+}

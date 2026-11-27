@@ -1,0 +1,19 @@
+{
+  "job_id": 449944,
+  "source": "User-provided normal-exit log tail and sacct output",
+  "slurm_state": "COMPLETED",
+  "slurm_exit_code": "0:0",
+  "slurm_elapsed_seconds": 40,
+  "mpi_bootstrap_state": "COMPLETED",
+  "mpi_bootstrap_exit_code": "0:0",
+  "mpi_bootstrap_elapsed_seconds": 16,
+  "ranks": 96,
+  "cells_per_axis": 16,
+  "degree": 3,
+  "scalar_dofs_per_axis": 64,
+  "steps": 10,
+  "rejected_steps": 0,
+  "solver_horizon_s": 3.0419946416e-07,
+  "normal_exit_check_pass": true,
+  "limitation": "Earlier intentional-stop MPI exit 255 remains unexplained; ordinary normal completion is verified."
+}

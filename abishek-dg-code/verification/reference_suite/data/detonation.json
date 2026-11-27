@@ -1,0 +1,55 @@
+{
+  "final_time_s": 1.3053208876850203e-07,
+  "length_m": 0.0023667995489309187,
+  "initial_shock_m": 0.001775099661698189,
+  "temperature_K": 350.0,
+  "pressure_Pa": 101325.0,
+  "X": "H2:2,O2:1,N2:3.76",
+  "cj_speed_m_s": 1970.862666514286,
+  "D_m_s": 2266.492066491429,
+  "D_over_Dcj": 1.15,
+  "overdrive_f": 1.3224999999999998,
+  "induction_length_m": 5.916998872327296e-05,
+  "reference_flux_relative_spread": {
+    "mass": 2.7555839106180552e-16,
+    "momentum": 8.42011971034097e-11,
+    "stagnation_enthalpy": 6.066713407245236e-10
+  },
+  "sdtoolbox_files": {
+    "sdtoolbox/config.py": "51c583ae33d4986c911796a99025de60991d09a08b079b681fa8a82b433c68e4",
+    "sdtoolbox/cp.py": "7c8d5d5adad920a7789a9da81c99f723373b1e3d13024f25a2803b404aa0443f",
+    "sdtoolbox/cv.py": "472d6099810944330f8949fcf6de8ef52e9365049ce4e7bbaa4a7d15d6840f48",
+    "sdtoolbox/postshock.py": "77edf1ee4bdf5098ea033ab824af2e74d94b8f0082c86187eb9effe18d383fa4",
+    "sdtoolbox/reflections.py": "ad15533de8d02472f7f77cb617182cb3a969b89b704ef08534eef186655352e4",
+    "sdtoolbox/stagnation.py": "2d8264fcceed36fc2e903d93d94f4deba1deeb1dffdc46f0585d5dd990026615",
+    "sdtoolbox/thermo.py": "5e638616196fd471bddcf10865ed662aa517a9795b08300182274f691466d756",
+    "sdtoolbox/utilities.py": "89f0ea706542648a2f003fd37cec35ccc66107c9551b503903ff0e1d4e6beb3c",
+    "sdtoolbox/znd.py": "d1a2be42f7191aaa52ff98a4833ee68b4e3cb54cab47ac63bdcc026d8f071490",
+    "sdtoolbox/__init__.py": "be432cb061ddaee9369a3d75026dce0032039b17378c1c758c1e6ee807593fe3"
+  },
+  "reference_adapter": "Exact Cantera ideal-gas frozen sound speed replaces SDToolbox one-sided finite difference; shock tolerances 1e-10. No upstream files modified.",
+  "reference": "SDToolbox overdriven ZND, shock-fixed frame; inviscid reactive Euler",
+  "boundary": "fixed fresh inflow on right, fixed downstream product reservoir on left",
+  "expected_shock_speed_in_simulation_frame_m_s": 0.0,
+  "diffusion": false,
+  "stability_note": "Overdrive avoids the CJ sonic singularity; temporal stability is measured, not assumed.",
+  "case": "detonation",
+  "cantera_version": "3.2.0",
+  "species": [
+    "H2",
+    "O2",
+    "H2O",
+    "H",
+    "O",
+    "OH",
+    "HO2",
+    "H2O2",
+    "N2"
+  ],
+  "mechanism_source": "https://github.com/Pele-Suite/PelePhysics/blob/6e8026fc6ed121c07e32c9d3fe1d1c919bafc64b/Mechanisms/LiDryer/mechanism.yaml",
+  "files": {
+    "LiDryer.yaml": "d0f5a97e56a52ef70af0bab90d98df01fc6034b5ac384747594fa2255ac62cb7",
+    "detonation_initial.csv": "8868ec72ec0c3951d0fa0ce51b20c4eb74310988db0a837358db042651fbfd19",
+    "detonation_reference.csv": "8868ec72ec0c3951d0fa0ce51b20c4eb74310988db0a837358db042651fbfd19"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "case": "detonation",
+  "paper_case": 6,
+  "smoke_only": false,
+  "mechanism_sha256": "4e319c96221bb3d8d98886a5c28c024ed0fceaeac9b41a09d721b32baaec5e97",
+  "reference_sha256": "beb74482a25a56d48f57531b385130dea9ba08b754a5d8a3b2929ab6f0ad0c29",
+  "reference_available": true,
+  "upstream": [
+    0.08498112042149374,
+    0.0,
+    298.0,
+    0.10136213887480991,
+    0.012772427774961983,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8858654333502279
+  ],
+  "postshock": [
+    0.34876778449989565,
+    1222.974906476785,
+    1902.0485523279326,
+    0.10136213887480991,
+    0.012772427774961983,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8858654333502279
+  ],
+  "upstream_pressure_Pa": 6670.0,
+  "cj_speed_m_per_s": 1616.9666882936208,
+  "von_neumann_pressure_Pa": 174720.98862398413,
+  "von_neumann_temperature_K": 1902.0485523279326,
+  "cj_scaled_residual": 2.2684542388926738e-11,
+  "frozen_RH_scaled_residual": 4.808745054711502e-15,
+  "initial_front_m": 0.01,
+  "paper_targets": {
+    "speed_m_per_s": 1634.6,
+    "von_neumann_pressure_Pa": 179400.0,
+    "von_neumann_temperature_K": 1926.0,
+    "comparison_time_s": 0.00019
+  },
+  "reference_definition": "equilibrium RH/sonic CJ and frozen RH shock; not a ZND species profile",
+  "kinetic_equilibrium_note": "Explicit forward/reverse rate fits need not exactly satisfy NASA detailed balance; report current-model references separately from paper measurements.",
+  "thermo_transport_identity_to_paper": "UNVERIFIED"
+}

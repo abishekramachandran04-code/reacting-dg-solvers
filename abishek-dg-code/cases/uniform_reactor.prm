@@ -1,0 +1,21 @@
+# Uniform reacting flow: density, momentum, total energy should stay fixed.
+mechanism h2o2.mech
+output_prefix output/reactor
+cells 2
+degree 2
+x_left 0
+x_right 0.01
+interface 0.005
+final_time 1e-7
+cfl 0.04
+max_steps 100
+output_every 1
+flux hllc
+boundary periodic
+limiter 1
+jump_threshold 0.08
+left 0.20 0 1600 0.025 0.0001 0.0001 0.20 0.0001 0.02 0 0 0 0.7547
+right 0.20 0 1600 0.025 0.0001 0.0001 0.20 0.0001 0.02 0 0 0 0.7547
+
+# Explicit Euler choice; the executable defaults to BR2.
+viscous none

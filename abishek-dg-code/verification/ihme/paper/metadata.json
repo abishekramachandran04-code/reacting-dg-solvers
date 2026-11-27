@@ -1,0 +1,30 @@
+{
+  "source": "Lv & Ihme, JCP 270 (2014), 105-137",
+  "doi": "10.1016/j.jcp.2014.03.029",
+  "pdf_page": 26,
+  "printed_page": 130,
+  "source_pdf_sha256": "282d793ddca44c058a539135ba257b32f763cafc77af52a29281f3beff0ab616",
+  "method": "PDF vector path coordinates mapped using published linear axes; visually verified",
+  "reference_type": "published DG lines and filled symbols only",
+  "argon_mole_fraction": 0.5,
+  "degree": 3,
+  "h_m": 0.0001,
+  "flame_speed_fig25c": [
+    {
+      "phi": 0.5,
+      "speed_m_per_s": 2.316295761330049
+    },
+    {
+      "phi": 1.0,
+      "speed_m_per_s": 3.2613263247239637
+    },
+    {
+      "phi": 1.5,
+      "speed_m_per_s": 3.0955022298992643
+    }
+  ],
+  "speed_digitization_uncertainty_m_per_s": 0.01,
+  "profile_digitization_uncertainty_K": 10,
+  "profile_note": "Figure extraction is approximate published-plot data, not author raw arrays. Horizontal profiles are aligned by T=400 K where that variable exists.",
+  "fig25b_warning": "Caption/axis labels identify HO2. Its percent-level burned-gas plateau resembles OH, but that interpretation is unconfirmed. Preserve the printed label; exclude this curve from automatic pass/fail and do not silently substitute OH."
+}

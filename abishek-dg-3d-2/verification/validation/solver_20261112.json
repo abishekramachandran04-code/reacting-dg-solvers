@@ -1,0 +1,79 @@
+{
+  "completed_utc": "2026-11-12T09:30:26.8683107Z",
+  "build": {
+    "cantera": "3.2.0",
+    "binary_sha256": "1e8f9533b86bcb1aeaf7b6d71e7c55f7c7283b7fea31d8be7623ba94ebe56f03",
+    "log": "build/compile.log",
+    "configuration": "Release",
+    "deal_ii": "9.7.1",
+    "compiler": "GNU C++ 15.2.0",
+    "warnings": 0
+  },
+  "core_tests": {
+    "passed": true,
+    "log": "build/ctest.log",
+    "categories_per_rank": 11,
+    "registered_tests": 3,
+    "mpi_ranks": [
+      1,
+      2,
+      4
+    ]
+  },
+  "mpi_comparison": {
+    "passed": true,
+    "max_scaled_difference": 1.618875172804124E-12,
+    "report": "build/mpi_final/comparison.json",
+    "runs": 12,
+    "integrators": [
+      "lserk2",
+      "ssprk3",
+      "imex_cd",
+      "imex_c"
+    ]
+  },
+  "parent_1d_regression": {
+    "max_scaled_difference": 1.4661467368754162E-11,
+    "runs": 24,
+    "report": "build/parent_final/comparison.json",
+    "cases": [
+      "advection",
+      "tracer"
+    ],
+    "passed": true,
+    "parent_binary_sha256": "617f672d7dc09fc491bc4dcf779f2a3211e5c5b3aaa1fab42b0181c90c6724ed",
+    "degrees": [
+      0,
+      1,
+      2
+    ]
+  },
+  "cli": {
+    "passed": true,
+    "report": "build/cli_final/checks.json",
+    "checks": 7
+  },
+  "cantera_reactor_driver": {
+    "passed": true,
+    "report": "build/reactor-reference.csv",
+    "steps": 10,
+    "max_absolute_mass_fraction_difference": 1.1102230246251565E-16,
+    "max_absolute_temperature_difference_K": 4.547473508864641E-13
+  },
+  "spatial_driver": {
+    "direction": "z",
+    "cells_per_axis": 4,
+    "report": "build/spatial-driver.log",
+    "note": "Driver smoke check; not a spatial convergence campaign.",
+    "passed": true,
+    "degree": 2
+  },
+  "python_and_shell_syntax": {
+    "passed": true
+  },
+  "parent_source_integrity": {
+    "files_checked": 45,
+    "changed_files": []
+  },
+  "user_benchmark_campaign": "Not run; awaiting user-supplied benchmark cases."
+}

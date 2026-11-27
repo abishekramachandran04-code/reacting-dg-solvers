@@ -1,0 +1,25 @@
+subsection Mesh
+  set cells = 8,2,2
+  set upper = 0.0001,0.0001,0.0001
+  set degree = 2
+end
+subsection Physics
+  set reacting = false
+  set diffusion = true
+end
+subsection Initial
+  set type = shear_wave
+  set temperature = 900
+  set composition = N2:1
+  set amplitude = 1
+  set wave direction = 0
+  set velocity component = 1
+end
+subsection Time
+  set integrator = imex_cd
+  set final time = 1e-8
+  set dt max = 1e-9
+end
+subsection Output
+  set directory = results/viscous_diffusion
+end

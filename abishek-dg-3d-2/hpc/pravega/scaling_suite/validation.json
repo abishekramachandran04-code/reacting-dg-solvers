@@ -1,0 +1,56 @@
+{
+  "prepared_utc": "2026-11-17T10:41:56.856040+00:00",
+  "tests": {
+    "offline_workflow_checks": 14,
+    "passed": true,
+    "MPI_or_solver_executed": false,
+    "Python_3_6_syntax": "passed",
+    "generated_job_Bash_syntax_checks": 12,
+    "generated_debug_job_Bash_syntax_checks": 1
+  },
+  "prepared_syntax_fixtures": "build/pravega_suite_syntax/prepared",
+  "rank_plan": {
+    "64": [
+      96,
+      192,
+      384,
+      768
+    ],
+    "128": [
+      192,
+      384,
+      768,
+      1536
+    ],
+    "256": [
+      384,
+      768,
+      1536,
+      3072
+    ]
+  },
+  "solver_sources_changed": false,
+  "remote_actions_by_assistant": false,
+  "limits": {
+    "probe_max_steps": 1,
+    "timed_max_steps": 10,
+    "max_retries": 0,
+    "configuration_total_max_solver_steps": 11
+  },
+  "queues_reference": "https://www.serc.iisc.ac.in/queues-on-param-pravega/",
+  "debug_extension_validated_utc": "2026-11-18T05:03:46.669436+00:00",
+  "debug_extension": {
+    "cases": [
+      "low_mach_lf"
+    ],
+    "dofs": 128,
+    "degree": 3,
+    "cells_per_axis": 32,
+    "ranks": 528,
+    "nodes": 11,
+    "partition": "debug",
+    "walltime": "00:15:00",
+    "full_production_partition": "small",
+    "full_production_end_star": 20.0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "case": "premixed",
+  "paper_case": 8,
+  "smoke_only": false,
+  "comparison_target": "ihme_published_dg",
+  "reference_available": true,
+  "initialization_available": true,
+  "mechanism_sha256": "4e319c96221bb3d8d98886a5c28c024ed0fceaeac9b41a09d721b32baaec5e97",
+  "reference_sha256": "55f7df9fb03ef605461eeea6266d3b55b37396a8b5898be0c0b90e635a35c12f",
+  "fresh": [
+    1.0415585946700077,
+    0.0,
+    300.0,
+    0.2052732871439569,
+    0.02586605080831409,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7688606620477291
+  ],
+  "burned_equilibrium": [
+    0.1320656751584917,
+    0.0,
+    2725.899853320391,
+    0.016501340104982606,
+    0.002854143697474607,
+    0.1939363372303901,
+    0.0026907868641588483,
+    0.00043687839163602903,
+    0.014712493365870338,
+    6.8490842655478315e-06,
+    5.092134923951638e-07,
+    0.7688606620477295
+  ],
+  "pressure_Pa": 100000.0,
+  "initial_front_m": 0.015,
+  "front_temperature_K": 400.0,
+  "phi": 1.0,
+  "argon_mole_fraction": 0.5,
+  "mole_ratio": {
+    "H2": 2.0,
+    "O2": 1,
+    "AR": 3.0
+  },
+  "initialization": "fresh mixture left, HP-equilibrium products right",
+  "initial_velocity_note": "Both initially at rest is an explicit implementation choice; the paper explicitly gives zero inlet velocity but not a complete initial velocity field.",
+  "cantera_use": "Property/source/transport evaluation and algebraic HP equilibrium only; no FreeFlame reference or time-dependent reactor calculation.",
+  "paper_reference": "Bundled PDF-extracted DG curves and filled symbols in paper/",
+  "thermo_transport_identity_to_paper": "UNVERIFIED"
+}

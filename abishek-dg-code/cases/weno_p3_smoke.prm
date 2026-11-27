@@ -1,0 +1,19 @@
+mechanism h2o2.mech
+output_prefix output/weno_p3
+cells 8
+degree 3
+x_left 0
+x_right 1
+interface 0.5
+final_time 1e-7
+cfl 0.02
+max_steps 100
+output_every 1
+flux hllc
+limiter 1
+jump_threshold 0.08
+left 1 0 1000 0 0 0 0 0 0 0 0 0 1
+right 0.125 0 800 0 0 0 0 0 0 0 0 0 1
+
+# Explicit Euler choice; the executable defaults to BR2.
+viscous none

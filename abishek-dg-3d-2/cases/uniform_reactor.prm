@@ -1,0 +1,19 @@
+subsection Mesh
+  set cells = 2,2,2
+  set upper = 0.001,0.001,0.001
+  set degree = 1
+end
+subsection Initial
+  set type = uniform
+  set temperature = 1200
+  set pressure = 101325
+  set composition = H2:2,O2:1,N2:3.76
+end
+subsection Time
+  set integrator = imex_c
+  set final time = 1e-6
+  set dt max = 2e-8
+end
+subsection Output
+  set directory = results/uniform_reactor
+end

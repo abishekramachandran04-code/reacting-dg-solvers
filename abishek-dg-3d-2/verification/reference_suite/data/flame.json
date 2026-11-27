@@ -1,0 +1,36 @@
+{
+  "final_time_s": 1e-05,
+  "length_m": 0.03,
+  "temperature_K": 350,
+  "pressure_Pa": 101325,
+  "phi": 0.4,
+  "smoke_only": false,
+  "initializer": "Cantera mixture-averaged FreeFlame at 350 K, phi=.4; initialization only",
+  "initial_flame_speed_m_s": 0.33011981967293347,
+  "reference": "Time-evolved compressible planar PeleC PMF, not FreeFlame output",
+  "pelec_revision": "949e2bb67386bf4b16324b06555e303ff411e179",
+  "pelephysics_revision": "6e8026fc6ed121c07e32c9d3fe1d1c919bafc64b",
+  "boundary": "prescribed exterior states; fresh inlet and products outlet; no NSCBC validation",
+  "transport": "mixture averaged, corrected species mass flux, enthalpy diffusion, Fourier heat, Stokes viscosity; no Soret or barodiffusion",
+  "known_difference": "PelePhysics Simple polynomial fits vs direct Cantera transport. Quantify with refinement; do not call residual differences discretization error alone.",
+  "stock_profile_note": "Upstream bundled file actually starts at 298 K although its filename says 300. Both codes here use the same newly generated 350 K data, within unmodified thermo ranges.",
+  "case": "flame",
+  "cantera_version": "3.2.0",
+  "species": [
+    "H2",
+    "O2",
+    "H2O",
+    "H",
+    "O",
+    "OH",
+    "HO2",
+    "H2O2",
+    "N2"
+  ],
+  "mechanism_source": "https://github.com/Pele-Suite/PelePhysics/blob/6e8026fc6ed121c07e32c9d3fe1d1c919bafc64b/Mechanisms/LiDryer/mechanism.yaml",
+  "files": {
+    "LiDryer.yaml": "d0f5a97e56a52ef70af0bab90d98df01fc6034b5ac384747594fa2255ac62cb7",
+    "flame_initial.csv": "85eeb25bfa0dedaf3a2b7d7f49e0258f429cbba4aca3c16764402dae9d217bd1",
+    "flame_pmf.dat": "8f0cc7d8d7a60e9d450770111b9092100e8d06508866db8dcd20c94d7448c3a6"
+  }
+}

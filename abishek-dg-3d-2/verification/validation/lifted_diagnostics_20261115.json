@@ -1,0 +1,252 @@
+{
+  "completed_utc": "2026-11-14T19:52:13.239759+00:00",
+  "scope": "Central-trace full-mass lifting for periodic TGV diagnostics",
+  "build": {
+    "binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e",
+    "configuration": "Release",
+    "log": "build/lifted_diagnostic_build.log",
+    "baseline_snapshot": "build/pre_lifted_diagnostics_20261115",
+    "baseline_binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49"
+  },
+  "existing_solver_files_changed": [
+    "include/TaylorGreenDiagnostics.h",
+    "source/Output.cc",
+    "source/TaylorGreenDiagnostics.cc",
+    "source/main.cc"
+  ],
+  "new_solver_files": [
+    "include/VelocityLifting.h",
+    "source/VelocityLifting.cc"
+  ],
+  "operator_chemistry_and_integrator_sources_unchanged": true,
+  "core_tests": {
+    "1": {
+      "categories": [
+        "physics",
+        "cantera",
+        "transport",
+        "mass",
+        "positivity",
+        "dg_transport",
+        "chemistry",
+        "implicit",
+        "integrators",
+        "mpi",
+        "dimensional_reduction",
+        "taylor_green",
+        "gradient_options",
+        "overintegration",
+        "lifted_diagnostics"
+      ],
+      "log": "build/lifted_all_tests_1.log"
+    },
+    "6": {
+      "categories": [
+        "lifted_diagnostics"
+      ],
+      "log": "build/lifted_diagnostic_tests_6.log"
+    }
+  },
+  "smokes": [
+    {
+      "cells": 4,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 6,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "core",
+      "adaptive": false,
+      "median_step_seconds": 0.0233771375,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 1.088330704,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation.",
+      "folder": "build/lifted_diagnostic_smokes/before_n4_p3_r6",
+      "binary_sha256": "45be0032958c42d13b197908f2b333e1ed7845ef5147ef1965b325d4ece1ff49"
+    },
+    {
+      "cells": 4,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 6,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "core",
+      "adaptive": false,
+      "median_step_seconds": 0.026882663,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 1.118374725,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation.",
+      "folder": "build/lifted_diagnostic_smokes/after_n4_p3_r6",
+      "binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e"
+    },
+    {
+      "cells": 16,
+      "degree": 3,
+      "properties": "constant",
+      "gradients": "conservative_chain_rule",
+      "ranks": 6,
+      "steps": 10,
+      "dt_star": 0.001,
+      "mpi_binding": "core",
+      "adaptive": true,
+      "median_step_seconds": 1.0100006874999998,
+      "status": {
+        "completed": true,
+        "time": 2.3649736427217016e-07,
+        "steps": 10,
+        "rejected_steps": 0,
+        "wall_seconds": 12.353664906,
+        "mpi_ranks": 6,
+        "error": ""
+      },
+      "note": "At most 15 fixed steps. Initial-state timing, not a turbulent TGV validation.",
+      "folder": "build/lifted_diagnostic_smokes/n16_p3_r6",
+      "binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e"
+    }
+  ],
+  "field_comparison": {
+    "nodes": 4096,
+    "max_scaled_difference": 0.0,
+    "per_column_scaled_difference": {
+      "cell": 0.0,
+      "node": 0.0,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "rho": 0.0,
+      "rhou": 0.0,
+      "rhov": 0.0,
+      "rhow": 0.0,
+      "rhoE": 0.0,
+      "rhoY_O2": 0.0,
+      "u": 0.0,
+      "v": 0.0,
+      "w": 0.0,
+      "T": 0.0,
+      "p": 0.0,
+      "Y_O2": 0.0,
+      "Y_N2": 0.0
+    },
+    "definition": "max |a-b| / max(1,|a|,|b|), all final nodal conservative and derived fields"
+  },
+  "diagnostic_checks": {
+    "completed": true,
+    "integrator": "ssprk3",
+    "flux": "lf",
+    "steps": 10,
+    "end_time_star": 0.01,
+    "kinetic_energy_star_initial": 0.12499998189265567,
+    "kinetic_energy_star_final": 0.12499529458685446,
+    "max_mach": 0.09995559464268439,
+    "maximum_temperature_K": 350.0002913633999,
+    "minimum_temperature_K": 349.99973824237486,
+    "maximum_mean_heat_release_W_m3": 0.0,
+    "relative_mass_change": 7.600152023111483e-16,
+    "relative_total_energy_change": -1.0345294601286052e-15,
+    "implicit_iterations": 0,
+    "diagnostic_records": 11,
+    "derivative_note": "Finite-difference rate/budget estimates; very short smoke windows can be roundoff dominated.",
+    "enstrophy_lifted_star_peak": 0.3749999546124443,
+    "enstrophy_lifted_peak_time_star": 0.0,
+    "enstrophy_lifting_identity_max_absolute_error": 2.3784616019836434e-14,
+    "enstrophy_lifting_cross_min_star": -7.598352249080531e-07,
+    "enstrophy_lifting_cross_max_star": 2.002325633526525e-15,
+    "gradient_diagnostics": {
+      "schema_version": 2,
+      "raw_gradient": "conservative_chain_rule",
+      "lifted_gradient": "raw_plus_central_velocity_trace_lifting",
+      "lifting_mass": "exact_full",
+      "lifting_quadrature": "selected_fluid_faces",
+      "lifting_br2_penalty_scaled": false,
+      "periodic_faces_exchanged": true,
+      "enstrophy_weighting": "unweighted_and_density_weighted",
+      "exact_discrete_energy_budget": false
+    },
+    "cells_per_axis": 16,
+    "degree": 3,
+    "rejected_steps": 0,
+    "wall_seconds": 12.353664906,
+    "enstrophy_star_peak": 0.3749999546124408,
+    "enstrophy_peak_time_star": 0.0
+  },
+  "production_plan": {
+    "name": "low_mach_lf_16_p3",
+    "family": "low_mach",
+    "flux": "lf",
+    "property_model": "constant",
+    "viscous_gradients": "conservative_chain_rule",
+    "fluid_quadrature": "gauss",
+    "fluid_gauss_points_per_direction": 6,
+    "chemistry_gauss_points_per_direction": 4,
+    "fluid_points_per_cell": 216,
+    "fluid_points_per_face": 36,
+    "chemistry_points_per_cell": 64,
+    "integrator": "ssprk3",
+    "cells_per_axis": 16,
+    "degree": 3,
+    "scalar_dofs": 262144,
+    "conservative_dofs": 1572864,
+    "coefficient_storage_lower_bound_GiB": 0.09375,
+    "implicit_stage_storage": "not allocated by SSPRK3",
+    "final_time_s": 0.0004729947285443403,
+    "end_time_star": 20.0,
+    "reference_mach": 0.1,
+    "reference_reynolds": 1600.0,
+    "note": "Memory figure excludes containers, face caches, MPI buffers, output and library overhead."
+  },
+  "plotting": {
+    "automatic_hook": "mocked launcher using completed ten-step history; zero extra solver steps",
+    "plots": [
+      "conservation.png",
+      "dissipation.png",
+      "dissipation_lifted.png",
+      "enstrophy.png",
+      "enstrophy_density_weighted.png",
+      "enstrophy_lifting.png",
+      "kinetic_energy.png",
+      "overview.png",
+      "thermodynamics.png",
+      "timestepping.png"
+    ],
+    "folder": "build/lifted_diagnostic_auto_workflow/low_mach_lf_16_p3/plots",
+    "legacy_history_compatible": true
+  },
+  "previous_run_raw_files_unchanged": {
+    "history.csv": "045657a16be71c50715fc6ebfcf9e92596f02a0863e9c4384464158b767a4402",
+    "tgv_history.csv": "47cc44667af235cdb4942404e830376a366549ff1113a91643c42f0302d1d321",
+    "configuration.json": "bde406aa16725c4d0576c8734bc6dcdcb4fc48744bdff51b356867df2ed4ecae",
+    "status.json": "7473545f686320ce422269859b4fa4058573f71686e1841d178cf3e333c4e6a2",
+    "input.prm": "cedd03cf9e610f4fc4db7b3081544544e30de1254bd4ceae2bcb726b96988a47",
+    "launch.json": "99ec52df2a95e8d7e21d3ed31078432433a1f6021072cd7046203b1fc89959b6"
+  },
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  },
+  "previous_validation": "verification/validation/overintegration_speedup_20261114.json",
+  "previous_plot_validation": "verification/validation/tgv_plot_workflow_20261115.json",
+  "limitations": [
+    "Every executable smoke is ten steps; no production run has been launched.",
+    "No long-time stability, speed or benchmark-error improvement claim.",
+    "Central velocity-trace lifting is a specified reconstruction, not a unique full enstrophy.",
+    "Gradient-based dissipation diagnostics are distinct from an exact discrete kinetic-energy budget.",
+    "Lifted diagnostics require a fully periodic Cartesian mesh."
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "completed_utc": "2026-11-16T06:10:56.400706+00:00",
+  "scope": "Automatic offline TGV reference overlays and full/overlap plots",
+  "solver_steps_executed": 0,
+  "solver_binary_sha256": "d83bebd9632bb502b11dc7a511ffaad2b1ecfbf7fd9856f5bfc68b82e60b7e9e",
+  "solver_core_sources_changed": [],
+  "unit_checks": {
+    "count": 6,
+    "passed": true,
+    "log": "build/reference_sources/reference_tests.log"
+  },
+  "completion_hook_checks": [
+    {
+      "check": "regular_compressible_automatic_reference_hook",
+      "passed": true,
+      "solver_steps": 0
+    },
+    {
+      "check": "regular_compressible_no_plots",
+      "passed": true,
+      "solver_steps": 0
+    },
+    {
+      "check": "regular_reacting_automatic_reference_hook",
+      "passed": true,
+      "solver_steps": 0
+    },
+    {
+      "check": "regular_reacting_no_plots",
+      "passed": true,
+      "solver_steps": 0
+    },
+    {
+      "check": "startup_automatic_reference_hooks",
+      "passed": true,
+      "solver_steps": 0
+    },
+    {
+      "check": "startup_no_plots",
+      "passed": true,
+      "solver_steps": 0
+    }
+  ],
+  "generated_plots": {
+    "compressible": {
+      "folder": "results/tgv_compressible_reacting_startup_20261116_final/compressible_hllc_8_p1/test/plots",
+      "files": [
+        "conservation.png",
+        "dissipation.png",
+        "dissipation_lifted.png",
+        "enstrophy.png",
+        "enstrophy_density_weighted.png",
+        "enstrophy_lifting.png",
+        "kinetic_energy.png",
+        "overview.png",
+        "reference_comparison.png",
+        "thermodynamics.png",
+        "timestepping.png"
+      ],
+      "source_id": "dzanic_m05_re1600"
+    },
+    "reacting": {
+      "folder": "results/tgv_compressible_reacting_startup_20261116_final/reacting_hllc_8_p1/test/plots",
+      "files": [
+        "conservation.png",
+        "dissipation.png",
+        "dissipation_lifted.png",
+        "enstrophy.png",
+        "enstrophy_density_weighted.png",
+        "enstrophy_lifting.png",
+        "kinetic_energy.png",
+        "overview.png",
+        "reference_comparison.png",
+        "thermodynamics.png",
+        "timestepping.png"
+      ],
+      "source_id": "xu_chen_case2"
+    },
+    "low_mach": {
+      "folder": "results/tgv16_p3_constant_g6_r6_lifted/low_mach_lf_16_p3/plots",
+      "files": [
+        "conservation.png",
+        "dissipation.png",
+        "dissipation_lifted.png",
+        "enstrophy.png",
+        "enstrophy_density_weighted.png",
+        "enstrophy_lifting.png",
+        "kinetic_energy.png",
+        "overview.png",
+        "reference_comparison.png",
+        "thermodynamics.png",
+        "timestepping.png"
+      ],
+      "source_id": "flexi_incompressible_re1600"
+    }
+  },
+  "raw_run_files_unchanged": {
+    "results/tgv_compressible_reacting_startup_20261116_final/compressible_hllc_8_p1/test": {
+      "history.csv": "67d5bd3c2b43ed1a49ef8dbf5a1a2f2416724b97a75a318a99d88de50db822ea",
+      "tgv_history.csv": "d4358e412bd495dde9d502feca2325331e5b11d19492ac5307ade2c0ed4840c9",
+      "input.prm": "9bd362c459e8f4cffcc8c36369b5ffdb1f6f59648b2886900ce5af952ce86397",
+      "configuration.json": "3a46301418b539b41ece7401f9f193705cafb16ed7a4ee08404ba47410c073c6",
+      "status.json": "25a99d998f88b04f8876bacbeb705726bfc6fbb4b4f38a96a534feaa4e93353c",
+      "launch.json": "905b049a07ef86c423de44d4d4e6e24d977d5610da9062f8c31f08879b7cf47c"
+    },
+    "results/tgv_compressible_reacting_startup_20261116_final/reacting_hllc_8_p1/test": {
+      "history.csv": "414d3c224f10557f94c93f993191d225fca767632ca86362b8f7523e92348f2e",
+      "tgv_history.csv": "6c2725739878a614281c755a7e6c88bb2118820e7797bb96cec9b64cb988be79",
+      "input.prm": "e9c7471098698d5738b9941d9f46b621d6d98aef44384e60a4a5399dc3b932c0",
+      "configuration.json": "b7033ce740cafca90b27f8e193cfe7a4e7ed6969f4af25ed24d000097e65419f",
+      "status.json": "94fc9dc774e5e9851ea8ad6abe9e278a666ace643e5484e9c2d13d9375cd7f68",
+      "launch.json": "49f9294834f6511a46e82976aae8b06eda27819e25db3578938e3efb6ef8c900"
+    },
+    "results/tgv16_p3_constant_g6_r6_lifted/low_mach_lf_16_p3": {
+      "history.csv": "1b29408b3ffdae899826722db935f97e1b08164a9e1bad512d691f67fbd97cec",
+      "tgv_history.csv": "8ecb63bc65d5ca3d2f11b2f7d7617ccdbeb13e1fe940a48521f0d066f0de30fc",
+      "input.prm": "bf98c56657a9fa22ed2a9582ba98b2f666c05976371a33087e2ea58dcdb12580",
+      "configuration.json": "06812e1392789040d3e5b0fff002f91f6d722974f08a52ac0e8b2349247f4bf4",
+      "status.json": "cc18ffbb41513e0255184ec9a6c6ad2a403d40a5235eba5fa0877f06cb1bf0e0",
+      "launch.json": "0123e995f907c755a71b0ab147c701b144f309140fc8fef96c9451ea7e3de983"
+    }
+  },
+  "reference_registry": {
+    "schema_version": 1,
+    "datasets": [
+      {
+        "id": "flexi_incompressible_re1600",
+        "family": "low_mach",
+        "label": "Incompressible DNS (FLEXI-distributed)",
+        "source_url": "https://github.com/flexi-framework/flexi/blob/8983bcb13f3fe8337bbef1cde672bc18221f0a1b/tutorials/taylorgreenvortex/dns.csv",
+        "source_kind": "Published numerical table",
+        "reference_reynolds": 1600.0,
+        "reference_mach": 0.0,
+        "comparison": "Incompressible-limit comparison; our low-Mach and material models can differ.",
+        "notes": [
+          "The source table does not identify its generating grid; none is inferred.",
+          "Reference enstrophy is incompressible/unweighted. Raw and lifted DG norms remain distinct."
+        ],
+        "curves": [
+          {
+            "quantity": "kinetic_energy_star",
+            "file": "incompressible_re1600.csv",
+            "sha256": "7b4195843f2baa1c4f802115a26772c463c97aaea37f5149b61fe3b73da92efc",
+            "x_column": "Time",
+            "y_column": "Kinetic Energy Incompressible"
+          },
+          {
+            "quantity": "kinetic_decay_star",
+            "file": "incompressible_re1600.csv",
+            "sha256": "7b4195843f2baa1c4f802115a26772c463c97aaea37f5149b61fe3b73da92efc",
+            "x_column": "Time",
+            "y_column": "Dissipation Rate Incompressible"
+          },
+          {
+            "quantity": "enstrophy_star",
+            "file": "incompressible_re1600.csv",
+            "sha256": "7b4195843f2baa1c4f802115a26772c463c97aaea37f5149b61fe3b73da92efc",
+            "x_column": "Time",
+            "y_column": "Enstrophy"
+          }
+        ]
+      },
+      {
+        "id": "dzanic_m05_re1600",
+        "family": "compressible",
+        "label": "Dzanic et al., M=0.5, Re=1600 (digitized)",
+        "source_url": "https://arxiv.org/abs/2507.07213",
+        "pdf_url": "https://tarikdzanic.org/docs/tgvboltzmann.pdf",
+        "title": "Direct numerical simulations of the supersonic Taylor-Green vortex via the Boltzmann equation",
+        "source_pdf_sha256": "84cf772a60e147a373a18c6b636080bb152850d347cbd56bbf20b1999d0e96a8",
+        "source_kind": "Digitized published PDF polylines",
+        "reference_reynolds": 1600.0,
+        "reference_mach": 0.5,
+        "comparison": "Same reference Mach/Re; Boltzmann reference and Cantera Navier-Stokes material models differ.",
+        "notes": [
+          "Figures 4(b), 5(b), 6(b): the M=0.5 curves, not the supersonic curves.",
+          "Reference uses Pr=0.71 and Sutherland viscosity with reference temperature 273 K; ours uses Cantera at 350 K.",
+          "Reference spatial resolution is 512^3 DOFs (64^3 elements, eighth-order method).",
+          "Solenoidal/dilatational quantities are the corresponding gradient proxies, not kinetic-energy decay.",
+          "No reference enstrophy is inferred by dividing variable-viscosity dissipation by a constant viscosity."
+        ],
+        "curves": [
+          {
+            "file": "compressible_m05_kinetic_energy_star.csv",
+            "sha256": "d49c44500922847b15ebe7e24163ab3cb1f4b73e27ec68310614ea3de25dc12c",
+            "x_column": "time_star",
+            "y_column": "value",
+            "time_range_star": [
+              0.04999892933706985,
+              19.994599329106133
+            ],
+            "samples": 400,
+            "quantity": "kinetic_energy_star",
+            "figure": "4(b)",
+            "extraction": {
+              "page": 12,
+              "curve_index": 12,
+              "axes_pdf_points": [
+                279.6079764,
+                62.16800401320006,
+                426.8215910832,
+                184.46817192000003
+              ],
+              "ordinate_range": [
+                0,
+                0.15
+              ],
+              "method": "PDF polyline vertices; linear axes, no smoothing or extrapolation"
+            }
+          },
+          {
+            "file": "compressible_m05_solenoidal_dissipation_star.csv",
+            "sha256": "4abc20b58cd48d4085c164bc63bc837c3181bb6dcc511cdd5b1b8290b509a1c5",
+            "x_column": "time_star",
+            "y_column": "value",
+            "time_range_star": [
+              0.04999892933706894,
+              19.994599329106137
+            ],
+            "samples": 400,
+            "quantity": "solenoidal_dissipation_star",
+            "figure": "5(b)",
+            "extraction": {
+              "page": 12,
+              "curve_index": 28,
+              "axes_pdf_points": [
+                275.79095742,
+                437.0899440950001,
+                426.61997700079996,
+                562.39437648
+              ],
+              "ordinate_range": [
+                0,
+                0.012
+              ],
+              "method": "PDF polyline vertices; linear axes, no smoothing or extrapolation"
+            }
+          },
+          {
+            "file": "compressible_m05_dilatational_dissipation_star.csv",
+            "sha256": "8ec6e60b335d90767d48e2ccb8757dc8a08d1e157f2a13a43ee20631a91abdb5",
+            "x_column": "time_star",
+            "y_column": "value",
+            "time_range_star": [
+              0.04999892933706894,
+              19.994599329106137
+            ],
+            "samples": 400,
+            "quantity": "dilatational_dissipation_star",
+            "figure": "6(b)",
+            "extraction": {
+              "page": 13,
+              "curve_index": 12,
+              "axes_pdf_points": [
+                275.79095742,
+                67.5134705032001,
+                426.61997700079996,
+                192.81837648000004
+              ],
+              "ordinate_range": [
+                0,
+                0.001
+              ],
+              "method": "PDF polyline vertices; linear axes, no smoothing or extrapolation"
+            }
+          }
+        ]
+      },
+      {
+        "id": "xu_chen_case2",
+        "family": "reacting",
+        "label": "Xu & Chen, Case 2 (digitized context)",
+        "source_url": "https://arxiv.org/html/2302.07006v1",
+        "pdf_url": "https://arxiv.org/pdf/2302.07006v1",
+        "source_pdf_sha256": "974c7030d8039e770e76a6a100bc9e04a0d6c1437d9aec9fea4283c66695b736",
+        "source_kind": "Digitized published raster figures",
+        "reference_reynolds": 1600.0,
+        "reference_mach": null,
+        "comparison": "Literature context: reference chemistry, cold temperature, velocity and Damkohler number differ.",
+        "notes": [
+          "Case 2 uses Boivin chemistry, cold gas at 300 K, U0=25 m/s and L0=1 mm; our adapted case uses Li-Dryer, 350 K and M0=0.5.",
+          "Figure 4 gives peak-normalized enstrophy only. Compare growth relative to the earliest recorded value; absolute DNS enstrophy is unavailable.",
+          "Figure 5 uses chemical time. Case-2 tau_flow/tau_chem=0.8, so t_star=(t/tau_chem)/0.8.",
+          "Temperature is compared in kelvin without rescaling it to fit our result.",
+          "These curves are contextual comparisons, not matched-case error targets."
+        ],
+        "curves": [
+          {
+            "file": "reacting_case2_enstrophy_growth.csv",
+            "sha256": "c34e8fc638346400653050d0b7ef1804f0ae520dcb124d31204ec439cf716652",
+            "x_column": "time_star",
+            "y_column": "value",
+            "time_range_star": [
+              0.0,
+              10.0
+            ],
+            "samples": 879,
+            "quantity": "enstrophy_growth",
+            "figure": "4",
+            "extraction": {
+              "axes_pixels": [
+                331,
+                130,
+                2111,
+                1491
+              ],
+              "image_size": [
+                2333,
+                1750
+              ],
+              "method": "Raster color/continuity digitization of orange Case 2",
+              "uncertainty": "Approximate plotted line centers; finite stroke/pixel precision, not author raw data",
+              "guide_removal": "Long dashed guide rows/columns excluded; continuity rejects detached text/legend strokes"
+            }
+          },
+          {
+            "file": "reacting_case2_temperature.csv",
+            "sha256": "90b44d41068d4008e64514ddbf515257ff5a4e4c73124cf3017171d2be88d184",
+            "x_column": "time_star",
+            "y_column": "value",
+            "time_range_star": [
+              0.04880905896134322,
+              10.025380710659899
+            ],
+            "samples": 1004,
+            "quantity": "T_max",
+            "figure": "5",
+            "extraction": {
+              "axes_pixels": [
+                606,
+                196,
+                3167,
+                2185
+              ],
+              "image_size": [
+                3500,
+                2625
+              ],
+              "method": "Raster color/continuity digitization of orange Case 2",
+              "uncertainty": "Approximate plotted line centers; finite stroke/pixel precision, not author raw data",
+              "guide_removal": "Long dashed guide rows/columns excluded; continuity rejects detached text/legend strokes"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "parent_integrity": {
+    "checked": 45,
+    "changed": []
+  },
+  "documentation": "docs/TGVReferencePlots.md",
+  "limitations": [
+    "Published compressible/reacting curves are digitizations, not original author time-series files.",
+    "The reacting source case differs in chemistry, cold temperature and flow/chemical timescale ratio.",
+    "No extrapolation; short startup windows can have no reference overlap.",
+    "Unsupported physical quantities retain simulation-only plots."
+  ]
+}

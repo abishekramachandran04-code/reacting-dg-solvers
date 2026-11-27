@@ -1,0 +1,18 @@
+{
+  "source": "/mnt/e/DGFEM Combustion/aswin-dg-code/dg-dealii-parallel/mech/h2_sandiego.yaml",
+  "source_sha256": "b6b9f67cdd1e96fbd5ca4ee3d69a94304b9440ea86a9e52bedfc59a9aaef8b18",
+  "cantera_version": "3.2.0",
+  "species": [
+    "H2",
+    "H",
+    "O2",
+    "OH",
+    "O",
+    "H2O",
+    "HO2",
+    "H2O2",
+    "N2"
+  ],
+  "reactions": 21,
+  "transport_rows": 321
+}

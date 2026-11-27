@@ -1,0 +1,26 @@
+[
+  {
+    "id": "how_tgv1600",
+    "authors": "K. Hillewaert and C. Carton de Wiart",
+    "title": "DNS of the Taylor-Green vortex at Re=1600",
+    "url": "https://how5.cenaero.be/sites/how5.cenaero.be/files/BS1_TaylorGreenVortexRe1600_0.pdf",
+    "used_for": "Periodic velocity/pressure fields, Re=1600, low-Mach reference M=0.1."
+  },
+  {
+    "id": "lusher_sandham2021",
+    "authors": "D. J. Lusher and N. D. Sandham",
+    "year": 2021,
+    "title": "Assessment of Low-Dissipative Shock-Capturing Schemes for the Compressible Taylor-Green Vortex",
+    "doi": "10.2514/1.J059672",
+    "url": "https://doi.org/10.2514/1.J059672",
+    "used_for": "Compressible TGV benchmark family. M=0.5 is our smooth subsonic laptop choice."
+  },
+  {
+    "id": "xu_chen2023",
+    "authors": "Y. Xu and Z. X. Chen",
+    "year": 2023,
+    "title": "Direct numerical simulations of the Taylor-Green Vortex interacting with a hydrogen diffusion flame: Reynolds number and non-unity Lewis number effects",
+    "url": "https://arxiv.org/html/2302.07006v1",
+    "used_for": "Section II.2: fuel/air slab, tanh mixing function and HP equilibrium construction."
+  }
+]

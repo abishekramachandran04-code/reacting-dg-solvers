@@ -1,0 +1,28 @@
+subsection Mesh
+  set cells = 2,2,2
+  set lower = 0,0,0
+  set upper = 0.001,0.001,0.001
+  set periodic = true,true,true
+  set degree = 1
+end
+subsection Physics
+  set mechanism = cases/LiDryer.yaml
+  set reacting = true
+  set diffusion = true
+end
+subsection Initial
+  set type = hotspot
+  set temperature = 1200
+  set amplitude = 0.01
+  set radius = 0.0003
+end
+subsection Time
+  set integrator = imex_cd
+  set final time = 3e-10
+  set dt = 1e-10
+  set dt max = 1e-10
+end
+subsection Output
+  set directory = results/smoke
+  set every steps = 3
+end

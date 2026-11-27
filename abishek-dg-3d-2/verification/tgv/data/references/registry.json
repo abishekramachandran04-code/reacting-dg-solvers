@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "flexi_incompressible_re1600",
+      "family": "low_mach",
+      "label": "Incompressible DNS (FLEXI-distributed)",
+      "source_url": "https://github.com/flexi-framework/flexi/blob/8983bcb13f3fe8337bbef1cde672bc18221f0a1b/tutorials/taylorgreenvortex/dns.csv",
+      "source_kind": "Published numerical table",
+      "reference_reynolds": 1600.0,
+      "reference_mach": 0.0,
+      "comparison": "Incompressible-limit comparison; our low-Mach and material models can differ.",
+      "notes": [
+        "The source table does not identify its generating grid; none is inferred.",
+        "Reference enstrophy is incompressible/unweighted. Raw and lifted DG norms remain distinct."
+      ],
+      "curves": [
+        {
+          "quantity": "kinetic_energy_star",
+          "file": "incompressible_re1600.csv",
+          "sha256": "7b4195843f2baa1c4f802115a26772c463c97aaea37f5149b61fe3b73da92efc",
+          "x_column": "Time",
+          "y_column": "Kinetic Energy Incompressible"
+        },
+        {
+          "quantity": "kinetic_decay_star",
+          "file": "incompressible_re1600.csv",
+          "sha256": "7b4195843f2baa1c4f802115a26772c463c97aaea37f5149b61fe3b73da92efc",
+          "x_column": "Time",
+          "y_column": "Dissipation Rate Incompressible"
+        },
+        {
+          "quantity": "enstrophy_star",
+          "file": "incompressible_re1600.csv",
+          "sha256": "7b4195843f2baa1c4f802115a26772c463c97aaea37f5149b61fe3b73da92efc",
+          "x_column": "Time",
+          "y_column": "Enstrophy"
+        }
+      ]
+    },
+    {
+      "id": "dzanic_m05_re1600",
+      "family": "compressible",
+      "label": "Dzanic et al., M=0.5, Re=1600 (digitized)",
+      "source_url": "https://arxiv.org/abs/2507.07213",
+      "pdf_url": "https://tarikdzanic.org/docs/tgvboltzmann.pdf",
+      "title": "Direct numerical simulations of the supersonic Taylor-Green vortex via the Boltzmann equation",
+      "source_pdf_sha256": "84cf772a60e147a373a18c6b636080bb152850d347cbd56bbf20b1999d0e96a8",
+      "source_kind": "Digitized published PDF polylines",
+      "reference_reynolds": 1600.0,
+      "reference_mach": 0.5,
+      "comparison": "Same reference Mach/Re; Boltzmann reference and Cantera Navier-Stokes material models differ.",
+      "notes": [
+        "Figures 4(b), 5(b), 6(b): the M=0.5 curves, not the supersonic curves.",
+        "Reference uses Pr=0.71 and Sutherland viscosity with reference temperature 273 K; ours uses Cantera at 350 K.",
+        "Reference spatial resolution is 512^3 DOFs (64^3 elements, eighth-order method).",
+        "Solenoidal/dilatational quantities are the corresponding gradient proxies, not kinetic-energy decay.",
+        "No reference enstrophy is inferred by dividing variable-viscosity dissipation by a constant viscosity."
+      ],
+      "curves": [
+        {
+          "file": "compressible_m05_kinetic_energy_star.csv",
+          "sha256": "d49c44500922847b15ebe7e24163ab3cb1f4b73e27ec68310614ea3de25dc12c",
+          "x_column": "time_star",
+          "y_column": "value",
+          "time_range_star": [
+            0.04999892933706985,
+            19.994599329106133
+          ],
+          "samples": 400,
+          "quantity": "kinetic_energy_star",
+          "figure": "4(b)",
+          "extraction": {
+            "page": 12,
+            "curve_index": 12,
+            "axes_pdf_points": [
+              279.6079764,
+              62.16800401320006,
+              426.8215910832,
+              184.46817192000003
+            ],
+            "ordinate_range": [
+              0,
+              0.15
+            ],
+            "method": "PDF polyline vertices; linear axes, no smoothing or extrapolation"
+          }
+        },
+        {
+          "file": "compressible_m05_solenoidal_dissipation_star.csv",
+          "sha256": "4abc20b58cd48d4085c164bc63bc837c3181bb6dcc511cdd5b1b8290b509a1c5",
+          "x_column": "time_star",
+          "y_column": "value",
+          "time_range_star": [
+            0.04999892933706894,
+            19.994599329106137
+          ],
+          "samples": 400,
+          "quantity": "solenoidal_dissipation_star",
+          "figure": "5(b)",
+          "extraction": {
+            "page": 12,
+            "curve_index": 28,
+            "axes_pdf_points": [
+              275.79095742,
+              437.0899440950001,
+              426.61997700079996,
+              562.39437648
+            ],
+            "ordinate_range": [
+              0,
+              0.012
+            ],
+            "method": "PDF polyline vertices; linear axes, no smoothing or extrapolation"
+          }
+        },
+        {
+          "file": "compressible_m05_dilatational_dissipation_star.csv",
+          "sha256": "8ec6e60b335d90767d48e2ccb8757dc8a08d1e157f2a13a43ee20631a91abdb5",
+          "x_column": "time_star",
+          "y_column": "value",
+          "time_range_star": [
+            0.04999892933706894,
+            19.994599329106137
+          ],
+          "samples": 400,
+          "quantity": "dilatational_dissipation_star",
+          "figure": "6(b)",
+          "extraction": {
+            "page": 13,
+            "curve_index": 12,
+            "axes_pdf_points": [
+              275.79095742,
+              67.5134705032001,
+              426.61997700079996,
+              192.81837648000004
+            ],
+            "ordinate_range": [
+              0,
+              0.001
+            ],
+            "method": "PDF polyline vertices; linear axes, no smoothing or extrapolation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "xu_chen_case2",
+      "family": "reacting",
+      "label": "Xu & Chen, Case 2 (digitized context)",
+      "source_url": "https://arxiv.org/html/2302.07006v1",
+      "pdf_url": "https://arxiv.org/pdf/2302.07006v1",
+      "source_pdf_sha256": "974c7030d8039e770e76a6a100bc9e04a0d6c1437d9aec9fea4283c66695b736",
+      "source_kind": "Digitized published raster figures",
+      "reference_reynolds": 1600.0,
+      "reference_mach": null,
+      "comparison": "Literature context: reference chemistry, cold temperature, velocity and Damkohler number differ.",
+      "notes": [
+        "Case 2 uses Boivin chemistry, cold gas at 300 K, U0=25 m/s and L0=1 mm; our adapted case uses Li-Dryer, 350 K and M0=0.5.",
+        "Figure 4 gives peak-normalized enstrophy only. Compare growth relative to the earliest recorded value; absolute DNS enstrophy is unavailable.",
+        "Figure 5 uses chemical time. Case-2 tau_flow/tau_chem=0.8, so t_star=(t/tau_chem)/0.8.",
+        "Temperature is compared in kelvin without rescaling it to fit our result.",
+        "These curves are contextual comparisons, not matched-case error targets."
+      ],
+      "curves": [
+        {
+          "file": "reacting_case2_enstrophy_growth.csv",
+          "sha256": "c34e8fc638346400653050d0b7ef1804f0ae520dcb124d31204ec439cf716652",
+          "x_column": "time_star",
+          "y_column": "value",
+          "time_range_star": [
+            0.0,
+            10.0
+          ],
+          "samples": 879,
+          "quantity": "enstrophy_growth",
+          "figure": "4",
+          "extraction": {
+            "axes_pixels": [
+              331,
+              130,
+              2111,
+              1491
+            ],
+            "image_size": [
+              2333,
+              1750
+            ],
+            "method": "Raster color/continuity digitization of orange Case 2",
+            "uncertainty": "Approximate plotted line centers; finite stroke/pixel precision, not author raw data",
+            "guide_removal": "Long dashed guide rows/columns excluded; continuity rejects detached text/legend strokes"
+          }
+        },
+        {
+          "file": "reacting_case2_temperature.csv",
+          "sha256": "90b44d41068d4008e64514ddbf515257ff5a4e4c73124cf3017171d2be88d184",
+          "x_column": "time_star",
+          "y_column": "value",
+          "time_range_star": [
+            0.04880905896134322,
+            10.025380710659899
+          ],
+          "samples": 1004,
+          "quantity": "T_max",
+          "figure": "5",
+          "extraction": {
+            "axes_pixels": [
+              606,
+              196,
+              3167,
+              2185
+            ],
+            "image_size": [
+              3500,
+              2625
+            ],
+            "method": "Raster color/continuity digitization of orange Case 2",
+            "uncertainty": "Approximate plotted line centers; finite stroke/pixel precision, not author raw data",
+            "guide_removal": "Long dashed guide rows/columns excluded; continuity rejects detached text/legend strokes"
+          }
+        }
+      ]
+    }
+  ]
+}
